@@ -11866,3 +11866,1156 @@ window.RM2_LAYOUT_BUILD='v310_event_dialogue_position';
 })();
 
 </script>
+
+<!-- MAP9-12 integrated code; future code updates need only index.html. Images stay external and unchanged. -->
+<style id="rm2-new-chapter-styles">
+/* New maps reuse the existing adventure, stage, dialogue, result and collection UI. */
+#rm2nc-stages.rm2StageView{
+ background:linear-gradient(145deg,#edf8fff2,var(--rm2-s-pale,#e1f3ff)),var(--rm2nc-map-art);
+ background-size:cover;background-position:center;
+ padding:20px!important;align-items:center;justify-content:center;min-height:100dvh;height:100dvh;overflow:hidden;
+}
+#rm2nc-stages .rm2StageFootnote{padding-top:9px}
+#rm2nc-stages .rm2StageList{scroll-padding:12px}
+#eventScene.rm2nc-story #eventSceneTitle{z-index:6;pointer-events:none}
+#rm2nc-cinematic-art{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(#b1dcf2,#2d4c66)}
+#rm2nc-cinematic-art[hidden]{display:none!important}
+#rm2nc-cinematic-art img{display:block;width:100%;height:100%;object-fit:contain}
+#rm2nc-event-skip{position:absolute;right:16px;top:16px;z-index:50;min-height:48px;min-width:96px;border:0;border-radius:14px;background:#fff;color:#425974;padding:10px 16px;font-size:16px;font-weight:900;box-shadow:0 4px 10px #0002}
+#rm2nc-event-skip[hidden]{display:none!important}
+#eventScene.rm2nc-blackout #rm2nc-cinematic-art:after,#eventScene.rm2nc-flash #rm2nc-cinematic-art:after{content:'';position:absolute;inset:0;background:#000;animation:rm2nc-fade .5s ease forwards}
+#eventScene.rm2nc-flash #rm2nc-cinematic-art:after{background:#fff}
+#eventScene.rm2nc-glow #rm2nc-cinematic-art img{filter:drop-shadow(0 0 16px #adebff)}
+@keyframes rm2nc-fade{from{opacity:1}to{opacity:0}}
+#rm2nc-kizuna{background:radial-gradient(ellipse at top,#fffbe8,#dff4ff);height:100dvh;overflow-y:auto;padding:18px}
+#rm2nc-kizuna .rm2nc-kizuna-panel{width:min(700px,94vw);border:2px solid #f1dda0;background:#fffdf6;color:#493b31;padding:24px;border-radius:28px}
+#rm2nc-kizuna img{width:100px;height:100px;object-fit:contain}
+#rm2nc-kizuna h2{font-size:30px;margin:8px 0}
+#rm2nc-kizuna p{font-size:20px;font-weight:800;margin:12px 0}
+#rm2nc-kizuna .rm2nc-big{font-size:38px;font-weight:1000;color:#425974}
+#rm2nc-kizuna input{width:min(90%,420px);min-height:56px;font-size:28px;letter-spacing:.12em;padding:10px;border:3px solid #86b8db;border-radius:14px;text-align:center;background:#fff;color:#24354c}
+#rm2nc-kizuna-status{margin-top:12px;font-size:16px;font-weight:800;min-height:24px}
+#battle.rm2nc-long-question #kana{font-size:clamp(20px,2.45vw,29px)!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#battle.rm2nc-long-question #typed{font-size:clamp(16px,2vw,23px)!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#battle.rm2nc-long-question #hintBox{overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+#battle.rm2nc-boss #enemyIcon.rm2Image{width:clamp(206px,22vw,248px)!important;height:clamp(206px,22vw,248px)!important;max-width:100%!important;margin:0 auto!important}
+#battle.rm2nc-boss-huge #enemyIcon.rm2Image{width:clamp(250px,28vw,300px)!important;height:clamp(250px,28vw,300px)!important;max-width:100%!important}
+#battle.rm2nc-boss #enemyIcon.rm2Image img{width:100%!important;height:100%!important;object-fit:contain!important}
+.rm2-v393-impact[data-element="ice"]{--fx-color:#86dcff}
+.rm2-v393-impact[data-element="ghost"]{--fx-color:#ad99db}
+#preBattle.rm2nc-party-five .rm2PreBattleChoiceName{font-size:18px!important;overflow-wrap:anywhere}
+#preBattle.rm2nc-party-five .rm2PreBattleChoiceAttr{font-size:20px!important}
+#preBattle.rm2nc-party-five .rm2PreBattleChoice{min-width:0}
+#rm2ItemsGrid [data-rm2nc-item] .rm2ItemLetter{font-size:15px;white-space:normal}
+@media(max-width:800px){
+ #rm2nc-stages.rm2StageView{padding:12px!important}
+ #preBattle.rm2nc-party-five #preBattleChoices{display:flex!important;overflow-x:auto!important;justify-content:flex-start!important;max-width:100%;scroll-snap-type:x proximity}
+ #preBattle.rm2nc-party-five .rm2PreBattleChoice{flex:0 0 132px;scroll-snap-align:start}
+ #battle.rm2nc-boss #enemyIcon.rm2Image{width:150px!important;height:150px!important}
+ #battle.rm2nc-boss-huge #enemyIcon.rm2Image{width:185px!important;height:185px!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #rm2nc-kizuna{justify-content:flex-start; padding:4px}
+ #rm2nc-kizuna .rm2nc-kizuna-panel{margin:auto;padding:7px 16px}
+ #rm2nc-kizuna img{width:44px;height:44px}
+ #rm2nc-kizuna h2{font-size:20px;margin:2px}
+ #rm2nc-kizuna p{font-size:15px;margin:4px}
+ #rm2nc-kizuna .rm2nc-big{font-size:28px}
+ #rm2nc-kizuna input{min-height:48px;font-size:21px;padding:7px}
+ #rm2nc-kizuna-status{margin-top:5px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#rm2nc-cinematic-art:after{animation:none!important}}
+#eventScene.rm2nc-story #rm2nc-event-skip{position:absolute!important;top:16px!important;right:16px!important;left:auto!important;width:110px!important;min-height:48px!important;margin:0!important}
+#eventScene.rm2nc-story #eventDialogueNext{min-width:96px;min-height:44px}
+/* Keep the new chapter's controls and long answer visible above the keyboard. */
+#battle.rm2nc-compact{height:var(--rm2nc-viewport-height,100dvh)!important;min-height:var(--rm2nc-viewport-height,100dvh)!important;max-height:var(--rm2nc-viewport-height,100dvh)!important;overflow:hidden!important}
+#battle.rm2nc-keyboard{position:fixed!important;top:var(--rm2nc-viewport-top,0px)!important;left:0!important;width:100%!important}
+#battle.rm2nc-compact .topline{min-height:58px!important;flex:0 0 58px}
+#battle.rm2nc-compact #pauseBtn{min-height:44px;top:2px}
+#battle.rm2nc-compact #hintBox{min-height:30px!important;max-height:56px;overflow-y:auto;font-size:14px;padding:5px 10px}
+#battle.rm2nc-compact #battleInfo{min-height:20px!important;font-size:14px;line-height:20px}
+#battle.rm2nc-compact .arena{min-height:0!important;flex:1 1 0!important;align-items:center;transform:none!important}
+#battle.rm2nc-compact .problem{min-height:0!important;max-height:100%;overflow-y:auto;padding:8px 10px!important}
+#battle.rm2nc-compact #kana{font-size:20px!important;line-height:1.2!important}
+#battle.rm2nc-compact #typed{font-size:17px!important;line-height:1.2!important;min-height:25px!important;margin-top:6px!important;padding:4px!important}
+#battle.rm2nc-compact #enemyIcon.rm2Image,#battle.rm2nc-compact #allyIcon.rm2Image{width:140px!important;height:140px!important;min-height:0!important}
+#battle.rm2nc-compact .hp{margin-top:6px!important}
+#battle.rm2nc-compact #typingInput{position:absolute!important;top:auto!important;bottom:1px!important;left:1px!important;height:1px!important;min-height:1px!important;width:1px!important}
+#rm2nc-kizuna.rm2nc-keyboard{position:fixed;top:var(--rm2nc-viewport-top,0px);left:0;width:100%;height:var(--rm2nc-viewport-height)!important;min-height:var(--rm2nc-viewport-height)!important;max-height:var(--rm2nc-viewport-height)!important}
+#rm2nc-kizuna.rm2nc-compact-input{justify-content:flex-start;padding:4px}
+#rm2nc-kizuna.rm2nc-compact-input .rm2nc-kizuna-panel{margin:auto;padding:7px 16px}
+#rm2nc-kizuna.rm2nc-compact-input img{width:44px;height:44px}
+#rm2nc-kizuna.rm2nc-compact-input h2{font-size:20px;margin:2px}
+#rm2nc-kizuna.rm2nc-compact-input p{font-size:15px;margin:4px}
+#rm2nc-kizuna.rm2nc-compact-input .rm2nc-big{font-size:28px}
+#rm2nc-kizuna.rm2nc-compact-input input{min-height:48px;font-size:21px;padding:7px}
+#rm2nc-kizuna.rm2nc-compact-input #rm2nc-kizuna-status{margin-top:5px;font-size:14px}
+
+</style>
+<script id="rm2-new-chapter-questions">
+/* ローマ字モンスター２ MAP9〜12 長文120問 (正式採用版)
+ * 各MAP30問・すべてひらがな22〜29文字（空白除く）。
+ * 2026-11-27にユーザーが正式採用。iPad第8世代の実機テスト・最新版統合確認は未完了。
+ * window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS は既存ブリッジが参照する変数名です。
+ */
+window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
+  "9": [
+    [
+      "しろい ゆきが つもる やまみちを なかまと いっしょに あるく",
+      "SIROIYUKIGATUMORUYAMAMITIWONAKAMATOISSYONIARUKU"
+    ],
+    [
+      "つめたい かぜが ふく なかで ちいさな あしあとを みつけた",
+      "TUMETAIKAZEGAHUKUNAKADETIISANAASIATOWOMITUKETA"
+    ],
+    [
+      "ゆきの なかから しろい きつねが とびだして こちらを みた",
+      "YUKINONAKAKARASIROIKITUNEGATOBIDASITEKOTIRAWOMITA"
+    ],
+    [
+      "あおく ひかる こおりの かべに そっと てを あててみる",
+      "AOKUHIKARUKOORINOKABENISOTTOTEWOATETEMIRU"
+    ],
+    [
+      "しろくまは ふしぎな ゆめの ことを みんなに はなした",
+      "SIROKUMAHAHUSIGINAYUMENOKOTOWOMINNNANIHANASITA"
+    ],
+    [
+      "こおりの なかで ねむっていた なかまが ゆっくり めを あけた",
+      "KOORINONAKADENEMUTTEITANAKAMAGAYUKKURIMEWOAKETA"
+    ],
+    [
+      "ゆきの うえに のこった あしあとを たよりに さきへ すすむ",
+      "YUKINOUENINOKOTTAASIATOWOTAYORINISAKIHESUSUMU"
+    ],
+    [
+      "やまの むこうに かすかな ひかりが みえた きが した",
+      "YAMANOMUKOUNIKASUKANAHIKARIGAMIETAKIGASITA"
+    ],
+    [
+      "こおりの どうくつには きれいな けっしょうが ならんでいる",
+      "KOORINODOUKUTUNIHAKIREINAKESSYOUGANARANNDEIRU"
+    ],
+    [
+      "みんなで ちからを あわせて ふかい ゆきの みちを すすもう",
+      "MINNNADETIKARAWOAWASETEHUKAIYUKINOMITIWOSUSUMOU"
+    ],
+    [
+      "しろくまは だいじな きおくを さがして ゆきやまを のぼる",
+      "SIROKUMAHADAIZINAKIOKUWOSAGASITEYUKIYAMAWONOBORU"
+    ],
+    [
+      "みどりの こおりに つつまれた おしろが ゆめに あらわれた",
+      "MIDORINOKOORINITUTUMARETAOSIROGAYUMENIARAWARETA"
+    ],
+    [
+      "ふるい こえが ひびいた とたんに しろくまの むねが いたんだ",
+      "HURUIKOEGAHIBIITATOTANNNISIROKUMANOMUNEGAITANNDA"
+    ],
+    [
+      "あしもとで こおりが きしむ おとが して みんなが とまった",
+      "ASIMOTODEKOORIGAKISIMUOTOGASITEMINNNAGATOMATTA"
+    ],
+    [
+      "きつねが のこした あしあとを おって しずかな もりへ はいる",
+      "KITUNEGANOKOSITAASIATOWOOTTESIZUKANAMORIHEHAIRU"
+    ],
+    [
+      "うすい こおりの したには ちいさな みずの ながれが あった",
+      "USUIKOORINOSITANIHATIISANAMIZUNONAGAREGAATTA"
+    ],
+    [
+      "ゆきが やんだ あとの そらに あおい ひかりが ひろがった",
+      "YUKIGAYANNDAATONOSORANIAOIHIKARIGAHIROGATTA"
+    ],
+    [
+      "とおくの やまの いただきに おおきな とびらが みえてきた",
+      "TOOKUNOYAMANOITADAKINIOOKINATOBIRAGAMIETEKITA"
+    ],
+    [
+      "しろくまの けっしょうが きらりと ひかって みちを しめした",
+      "SIROKUMANOKESSYOUGAKIRARITOHIKATTEMITIWOSIMESITA"
+    ],
+    [
+      "おおきな ゆきおとこが やまの とびらの まえに たっている",
+      "OOKINAYUKIOTOKOGAYAMANOTOBIRANOMAENITATTEIRU"
+    ],
+    [
+      "なかまの こえを きいた しろくまは もういちど たちあがる",
+      "NAKAMANOKOEWOKIITASIROKUMAHAMOUITIDOTATIAGARU"
+    ],
+    [
+      "ふぶきの なかでも みんなの あしおとは まっすぐ すすんでいく",
+      "HUBUKINONAKADEMOMINNNANOASIOTOHAMASSUGUSUSUNNDEIKU"
+    ],
+    [
+      "こおりの とびらに ふれると きんいろの もようが ひかりだす",
+      "KOORINOTOBIRANIHURERUTOKINNIRONOMOYOUGAHIKARIDASU"
+    ],
+    [
+      "くもの うえに つづく しろい かいだんが すこしずつ あらわれた",
+      "KUMONOUENITUDUKUSIROIKAIDANNGASUKOSIZUTUARAWARETA"
+    ],
+    [
+      "わすれていた だれかの こえを しろくまは ずっと さがしている",
+      "WASURETEITADAREKANOKOEWOSIROKUMAHAZUTTOSAGASITEIRU"
+    ],
+    [
+      "さむい やまを こえても なかまたちの こころは あたたかかった",
+      "SAMUIYAMAWOKOETEMONAKAMATATINOKOKOROHAATATAKAKATTA"
+    ],
+    [
+      "きらきらと ひかる ゆきが みんなの あたまの うえに ふりそそぐ",
+      "KIRAKIRATOHIKARUYUKIGAMINNNANOATAMANOUENIHURISOSOGU"
+    ],
+    [
+      "こおりの けっしょうに うつった かげが ゆっくり うごいている",
+      "KOORINOKESSYOUNIUTUTTAKAGEGAYUKKURIUGOITEIRU"
+    ],
+    [
+      "やまの ちょうじょうで みつけた とびらが しずかに ひらいていく",
+      "YAMANOTYOUZYOUDEMITUKETATOBIRAGASIZUKANIHIRAITEIKU"
+    ],
+    [
+      "しらない せかいが まっていても ぼくたちは いっしょに すすむ",
+      "SIRANAISEKAIGAMATTEITEMOBOKUTATIHAISSYONISUSUMU"
+    ]
+  ],
+  "10": [
+    [
+      "くもの うえに のびる しろい みちを なかまと いっしょに あるく",
+      "KUMONOUENINOBIRUSIROIMITIWONAKAMATOISSYONIARUKU"
+    ],
+    [
+      "きんいろの はしらが ならぶ みちには やさしい かぜが ふく",
+      "KINNIRONOHASIRAGANARABUMITINIHAYASASIIKAZEGAHUKU"
+    ],
+    [
+      "まぶしい ひかりが しんでんの なかを すみずみまで てらしている",
+      "MABUSIIHIKARIGASINNDENNNONAKAWOSUMIZUMIMADETERASITEIRU"
+    ],
+    [
+      "しろい はねを ひろげた はやぶさが そらから おりてきた",
+      "SIROIHANEWOHIROGETAHAYABUSAGASORAKARAORITEKITA"
+    ],
+    [
+      "ふるい せきひには ふたつの ふういんの ことが かかれていた",
+      "HURUISEKIHINIHAHUTATUNOHUUINNNOKOTOGAKAKARETEITA"
+    ],
+    [
+      "しろくまは なつかしい けしきに おもわず あしを とめた",
+      "SIROKUMAHANATUKASIIKESIKINIOMOWAZUASIWOTOMETA"
+    ],
+    [
+      "おおきな かべには むかしの せかいを まもる えが ある",
+      "OOKINAKABENIHAMUKASINOSEKAIWOMAMORUEGAARU"
+    ],
+    [
+      "きんいろの たてを もつ せきぞうが ゆっくり うごきだした",
+      "KINNIRONOTATEWOMOTUSEKIZOUGAYUKKURIUGOKIDASITA"
+    ],
+    [
+      "ひかりの とりが とんでいった さきを みんなで みあげる",
+      "HIKARINOTORIGATONNDEITTASAKIWOMINNNADEMIAGERU"
+    ],
+    [
+      "しんでんの ゆかに うつる ひかりが きれいな もようを つくる",
+      "SINNDENNNOYUKANIUTURUHIKARIGAKIREINAMOYOUWOTUKURU"
+    ],
+    [
+      "ふたつの ふういんは とおい むかしから せかいを まもっている",
+      "HUTATUNOHUUINNHATOOIMUKASIKARASEKAIWOMAMOTTEIRU"
+    ],
+    [
+      "しろくまに にた しろい けものが かべの えに えがかれていた",
+      "SIROKUMANINITASIROIKEMONOGAKABENOENIEGAKARETEITA"
+    ],
+    [
+      "おうかんを かぶった ひとと しろい けものが ならんでいる",
+      "OUKANNWOKABUTTAHITOTOSIROIKEMONOGANARANNDEIRU"
+    ],
+    [
+      "きおくの けっしょうは しんでんに はいると すこしだけ ひかる",
+      "KIOKUNOKESSYOUHASINNDENNNIHAIRUTOSUKOSIDAKEHIKARU"
+    ],
+    [
+      "せきぞうの へいたいは とびらの まえで しずかに まっていた",
+      "SEKIZOUNOHEITAIHATOBIRANOMAEDESIZUKANIMATTEITA"
+    ],
+    [
+      "みんなの ちからを たしかめる ために きんいろの とりが くる",
+      "MINNNANOTIKARAWOTASIKAMERUTAMENIKINNIRONOTORIGAKURU"
+    ],
+    [
+      "おおきな つばさを ひろげた きんいろの けものが さいだんに おりた",
+      "OOKINATUBASAWOHIROGETAKINNIRONOKEMONOGASAIDANNNIORITA"
+    ],
+    [
+      "この しんでんには こだいの まもりての おもいが のこっている",
+      "KONOSINNDENNNIHAKODAINOMAMORITENOOMOIGANOKOTTEIRU"
+    ],
+    [
+      "はしらの あいだを とおる かぜが ふしぎな おとを かなでる",
+      "HASIRANOAIDAWOTOORUKAZEGAHUSIGINAOTOWOKANADERU"
+    ],
+    [
+      "てんじょうから さす ひかりが あおい けっしょうを てらした",
+      "TENNZYOUKARASASUHIKARIGAAOIKESSYOUWOTERASITA"
+    ],
+    [
+      "かべに えがかれた ふういんの ひみつを みんなで さがそう",
+      "KABENIEGAKARETAHUUINNNOHIMITUWOMINNNADESAGASOU"
+    ],
+    [
+      "しろくまは わすれていた ちからを すこしずつ おもいだしていく",
+      "SIROKUMAHAWASURETEITATIKARAWOSUKOSIZUTUOMOIDASITEIKU"
+    ],
+    [
+      "つよい ひかりの なかから あおく かがやく こおりが あらわれた",
+      "TUYOIHIKARINONAKAKARAAOKUKAGAYAKUKOORIGAARAWARETA"
+    ],
+    [
+      "きんいろの まもりがみは みんなの ゆうきを みとめて くれた",
+      "KINNIRONOMAMORIGAMIHAMINNNANOYUUKIWOMITOMETEKURETA"
+    ],
+    [
+      "しんでんの おくで ふるい きかいへ つづく みちが ひらかれた",
+      "SINNDENNNOOKUDEHURUIKIKAIHETUDUKUMITIGAHIRAKARETA"
+    ],
+    [
+      "しろくまの こころには まだ おもいだせない ひみつが のこる",
+      "SIROKUMANOKOKORONIHAMADAOMOIDASENAIHIMITUGANOKORU"
+    ],
+    [
+      "しろい かいだんを のぼる とき なかまが てを ふって くれた",
+      "SIROIKAIDANNWONOBORUTOKINAKAMAGATEWOHUTTEKURETA"
+    ],
+    [
+      "おおきな とびらの むこうに まだ しらない せかいが ひろがる",
+      "OOKINATOBIRANOMUKOUNIMADASIRANAISEKAIGAHIROGARU"
+    ],
+    [
+      "ひかりを うけた けっしょうが みずいろの かげを ゆかに うつす",
+      "HIKARIWOUKETAKESSYOUGAMIZUIRONOKAGEWOYUKANIUTUSU"
+    ],
+    [
+      "これからも なかまと いっしょに こだいの なぞを しらべていこう",
+      "KOREKARAMONAKAMATOISSYONIKODAINONAZOWOSIRABETEIKOU"
+    ]
+  ],
+  "11": [
+    [
+      "とまっていた ふるい きかいが みんなの まえで うごきだした",
+      "TOMATTEITAHURUIKIKAIGAMINNNANOMAEDEUGOKIDASITA"
+    ],
+    [
+      "おおきな はぐるまの あいだを あおい ひかりが ながれていく",
+      "OOKINAHAGURUMANOAIDAWOAOIHIKARIGANAGARETEIKU"
+    ],
+    [
+      "だれも いない まちには かぜと きかいの おとだけが ひびく",
+      "DAREMOINAIMATINIHAKAZETOKIKAINOOTODAKEGAHIBIKU"
+    ],
+    [
+      "ろっぽんの あしを もつ くもが かべを すばやく はしりだす",
+      "ROPPONNNOASIWOMOTUKUMOGAKABEWOSUBAYAKUHASIRIDASU"
+    ],
+    [
+      "きかいの まちには ふたつの ふういんを まもる しくみが ある",
+      "KIKAINOMATINIHAHUTATUNOHUUINNWOMAMORUSIKUMIGAARU"
+    ],
+    [
+      "ふるい そうちに さわると ひかりの せんが うかびあがった",
+      "HURUISOUTINISAWARUTOHIKARINOSENNGAUKABIAGATTA"
+    ],
+    [
+      "しろくまは こだいの きろくを みながら だまって かんがえる",
+      "SIROKUMAHAKODAINOKIROKUWOMINAGARADAMATTEKANNGAERU"
+    ],
+    [
+      "くろい からだの さそりが あおい でんきを しっぽに あつめる",
+      "KUROIKARADANOSASORIGAAOIDENNKIWOSIPPONIATUMERU"
+    ],
+    [
+      "どうりょくろの おくから おおきな きかいの おとが きこえた",
+      "DOURYOKURONOOKUKARAOOKINAKIKAINOOTOGAKIKOETA"
+    ],
+    [
+      "てつの とびらが ひらくと まぶしい ひかりが さしこんできた",
+      "TETUNOTOBIRAGAHIRAKUTOMABUSIIHIKARIGASASIKONNDEKITA"
+    ],
+    [
+      "こだいの きろくには こおりを あやつる まもりてが でてくる",
+      "KODAINOKIROKUNIHAKOORIWOAYATURUMAMORITEGADETEKURU"
+    ],
+    [
+      "こわれた きろくには なぜか たいせつな ぶぶんが のこっていない",
+      "KOWARETAKIROKUNIHANAZEKATAISETUNABUBUNNGANOKOTTEINAI"
+    ],
+    [
+      "あおい ひかりが てんじょうの はぐるまを てらしている",
+      "AOIHIKARIGATENNZYOUNOHAGURUMAWOTERASITEIRU"
+    ],
+    [
+      "まちの まんなかに そびえる たかい とうへ むかって すすむ",
+      "MATINOMANNNAKANISOBIERUTAKAITOUHEMUKATTESUSUMU"
+    ],
+    [
+      "きかいの こえが ふるい じだいの おはなしを きかせてくれた",
+      "KIKAINOKOEGAHURUIZIDAINOOHANASIWOKIKASETEKURETA"
+    ],
+    [
+      "しろくまの けっしょうが ひかると きろくの とびらが ひらいた",
+      "SIROKUMANOKESSYOUGAHIKARUTOKIROKUNOTOBIRAGAHIRAITA"
+    ],
+    [
+      "ちゅうおう せいぎょとうには だれかの おもいでが ねむっている",
+      "TYUUOUSEIGYOTOUNIHADAREKANOOMOIDEGANEMUTTEIRU"
+    ],
+    [
+      "おおきな ごおれむの むねには あおい ひかりが やどっている",
+      "OOKINAGOOREMUNOMUNENIHAAOIHIKARIGAYADOTTEIRU"
+    ],
+    [
+      "むかしの きろくには しろい けものの すがたが のこっている",
+      "MUKASINOKIROKUNIHASIROIKEMONONOSUGATAGANOKOTTEIRU"
+    ],
+    [
+      "ゆきの もりで なにが あったのか まだ だれにも わからない",
+      "YUKINOMORIDENANIGAATTANOKAMADADARENIMOWAKARANAI"
+    ],
+    [
+      "あおい けっしょうには むかしの おもいでが ねむっている",
+      "AOIKESSYOUNIHAMUKASINOOMOIDEGANEMUTTEIRU"
+    ],
+    [
+      "ふるい きかいの なぞを とく ために みんなで ちからを あわせる",
+      "HURUIKIKAINONAZOWOTOKUTAMENIMINNNADETIKARAWOAWASERU"
+    ],
+    [
+      "ふるい きろくが うごきだし わすれていた こえが きこえてくる",
+      "HURUIKIROKUGAUGOKIDASIWASURETEITAKOEGAKIKOETEKURU"
+    ],
+    [
+      "きおくを とりもどした しろくまは なかまに すべてを はなした",
+      "KIOKUWOTORIMODOSITASIROKUMAHANAKAMANISUBETEWOHANASITA"
+    ],
+    [
+      "もういちど あいたい ひとが いるから ぼくは さきへ すすむ",
+      "MOUITIDOAITAIHITOGAIRUKARABOKUHASAKIHESUSUMU"
+    ],
+    [
+      "しろくまの むねに のこる おもいは ながい ときにも きえない",
+      "SIROKUMANOMUNENINOKORUOMOIHANAGAITOKINIMOKIENAI"
+    ],
+    [
+      "きかいの まちの ひみつが わかると つぎの みちが みえてきた",
+      "KIKAINOMATINOHIMITUGAWAKARUTOTUGINOMITIGAMIETEKITA"
+    ],
+    [
+      "おおきな とうの うえで すべての きろくが ひとつに つながる",
+      "OOKINATOUNOUEDESUBETENOKIROKUGAHITOTUNITUNAGARU"
+    ],
+    [
+      "あのひとを たすける ために ぼくたちは こおりの しろへ むかう",
+      "ANOHITOWOTASUKERUTAMENIBOKUTATIHAKOORINOSIROHEMUKAU"
+    ],
+    [
+      "かつての ともだちと もういちど えがおで あいたいと ねがう",
+      "KATUTENOTOMODATITOMOUITIDOEGAODEAITAITONEGAU"
+    ]
+  ],
+  "12": [
+    [
+      "みどりの こおりに とざされた おうきゅうが やみの なかに たつ",
+      "MIDORINOKOORINITOZASARETAOUKYUUGAYAMINONAKANITATU"
+    ],
+    [
+      "こおりの くさりが まきついた おおきな もんを みんなで みあげる",
+      "KOORINOKUSARIGAMAKITUITAOOKINAMONNWOMINNNADEMIAGERU"
+    ],
+    [
+      "くろい よろいの きしが ながい つるぎを かまえて まっている",
+      "KUROIYOROINOKISIGANAGAITURUGIWOKAMAETEMATTEIRU"
+    ],
+    [
+      "ふういんの なかには まだ いきている なかまが ねむっている",
+      "HUUINNNONAKANIHAMADAIKITEIRUNAKAMAGANEMUTTEIRU"
+    ],
+    [
+      "しろくまは むかしの おしろを みて かなしい きもちに なった",
+      "SIROKUMAHAMUKASINOOSIROWOMITEKANASIIKIMOTININATTA"
+    ],
+    [
+      "みどりの こおりの したに ふるい えが しずかに のこっている",
+      "MIDORINOKOORINOSITANIHURUIEGASIZUKANINOKOTTEIRU"
+    ],
+    [
+      "くさりを ひきずる おおかみが くらい ろうかを あるいてくる",
+      "KUSARIWOHIKIZURUOOKAMIGAKURAIROUKAWOARUITEKURU"
+    ],
+    [
+      "こだいの もじが うかぶ こおりの へびが ゆっくり めを ひらく",
+      "KODAINOMOZIGAUKABUKOORINOHEBIGAYUKKURIMEWOHIRAKU"
+    ],
+    [
+      "とおくから きこえる こえに しろくまは はっとして ふりむいた",
+      "TOOKUKARAKIKOERUKOENISIROKUMAHAHATTOSITEHURIMUITA"
+    ],
+    [
+      "ぼくは たいせつな ともだちを すくう ために ここまで きた",
+      "BOKUHATAISETUNATOMODATIWOSUKUUTAMENIKOKOMADEKITA"
+    ],
+    [
+      "おおきな くさりの おとが して ふういんの もんが うごきだす",
+      "OOKINAKUSARINOOTOGASITEHUUINNNOMONNGAUGOKIDASU"
+    ],
+    [
+      "さいごの ばんにんは おうを まもる ために みちを ふさいでいる",
+      "SAIGONOBANNNINNHAOUWOMAMORUTAMENIMITIWOHUSAIDEIRU"
+    ],
+    [
+      "しろくまは こおりの おうに あう ひを ずっと まちのぞんでいた",
+      "SIROKUMAHAKOORINOOUNIAUHIWOZUTTOMATINOZONNDEITA"
+    ],
+    [
+      "むかしの やさしい おうを もういちど たすけたいと ねがった",
+      "MUKASINOYASASIIOUWOMOUITIDOTASUKETAITONEGATTA"
+    ],
+    [
+      "なぜ おうが せかいを こおらせたのか まだ こたえは わからない",
+      "NAZEOUGASEKAIWOKOORASETANOKAMADAKOTAEHAWAKARANAI"
+    ],
+    [
+      "かつて にぎやかだった まちは いま しずかに こわれている",
+      "KATUTENIGIYAKADATTAMATIHAIMASIZUKANIKOWARETEIRU"
+    ],
+    [
+      "すべてを とめても ひとの えがおまでは まもれない かもしれない",
+      "SUBETEWOTOMETEMOHITONOEGAOMADEHAMAMORENAIKAMOSIRENAI"
+    ],
+    [
+      "なかまたちは あきらめずに こおりの おうへ こえを とどける",
+      "NAKAMATATIHAAKIRAMEZUNIKOORINOOUHEKOEWOTODOKERU"
+    ],
+    [
+      "しろくまは やくそくを まもる ために なんどでも たちあがる",
+      "SIROKUMAHAYAKUSOKUWOMAMORUTAMENINANNDODEMOTATIAGARU"
+    ],
+    [
+      "くらい こおりの ひびから まぶしい ひかりが さしこんできた",
+      "KURAIKOORINOHIBIKARAMABUSIIHIKARIGASASIKONNDEKITA"
+    ],
+    [
+      "みんなの ちからが あつまれば おおきな こおりも こわせる",
+      "MINNNANOTIKARAGAATUMAREBAOOKINAKOORIMOKOWASERU"
+    ],
+    [
+      "ながい あいだ ねむっていた おしろに もういちど あさが くる",
+      "NAGAIAIDANEMUTTEITAOSIRONIMOUITIDOASAGAKURU"
+    ],
+    [
+      "ひとりで かかえた かなしい きもちを なかまと わけあおう",
+      "HITORIDEKAKAETAKANASIIKIMOTIWONAKAMATOWAKEAOU"
+    ],
+    [
+      "ぼくたちは こわくても だいじな ひとを たすけに すすむ",
+      "BOKUTATIHAKOWAKUTEMODAIZINAHITOWOTASUKENISUSUMU"
+    ],
+    [
+      "むかし もらった けっしょうは いまも しろくまの たからものだ",
+      "MUKASIMORATTAKESSYOUHAIMAMOSIROKUMANOTAKARAMONODA"
+    ],
+    [
+      "こおりに とじこめられた なかまへ まっすぐ てを のばそう",
+      "KOORINITOZIKOMERARETANAKAMAHEMASSUGUTEWONOBASOU"
+    ],
+    [
+      "だれかを おもう やさしい こころが みらいを ひらいていく",
+      "DAREKAWOOMOUYASASIIKOKOROGAMIRAIWOHIRAITEIKU"
+    ],
+    [
+      "しろくまは もういちど ともだちと わらう ひを ゆめみている",
+      "SIROKUMAHAMOUITIDOTOMODATITOWARAUHIWOYUMEMITEIRU"
+    ],
+    [
+      "ながい ふういんが とけた あとには あおい そらが ひろがる",
+      "NAGAIHUUINNGATOKETAATONIHAAOISORAGAHIROGARU"
+    ],
+    [
+      "ぼくたちの ぼうけんは ここで おわらず つぎの みらいへ つづく",
+      "BOKUTATINOBOUKENNHAKOKODEOWARAZUTUGINOMIRAIHETUDUKU"
+    ]
+  ]
+};
+
+
+</script>
+<script id="rm2-new-chapter-events">
+window.RM2_EVENT_DATA = {"version":"review-1.0","targetDevice":"iPad 第8世代・横向き 1080×810","imageCount":16,"images":[{"path":"MAP11-3/event_ice_king_young.png","width":1199,"height":1312,"mode":"RGBA","sha256":"1281c52e40e51d90ab3dcc52df33d2153f75ab99d5d8dde25c1cc9b003b0a79a","usage":"portrait"},{"path":"MAP11-3/event_memory_crystal_gift.png","width":1448,"height":1086,"mode":"RGB","sha256":"fb5f0e1473efb060e918f676b09c80590ba08bea7fc110c8f3cdb31faea87ac1","usage":"scene"},{"path":"MAP11-3/event_polar_bear_memories.png","width":1448,"height":1086,"mode":"RGB","sha256":"3e78718873f8a94f7e34cfe4d59bef7737c4893ed9ff365295a1e0d405416520","usage":"scene"},{"path":"MAP11-3/event_polar_bear_rescue.png","width":1448,"height":1086,"mode":"RGB","sha256":"227a3be7ff666f20956edb2f3a26ebfd0198c55a52414b37772b9215d6d781bc","usage":"scene"},{"path":"MAP11-3/event_young_polar_bear.png","width":1122,"height":1402,"mode":"RGBA","sha256":"ffdfbe801182cc634a10034c5714da010da5a049659de43634edf4fcb8fde3c2","usage":"portrait"},{"path":"MAP12-6/event_ice_king_farewell.png","width":1671,"height":941,"mode":"RGB","sha256":"10f0c7251b7a7ff3e49ace7899095b4a9fbaab960cfb1c16ed67ff62b655d796","usage":"scene"},{"path":"MAP12-6/event_ice_king_sorrow.png","width":1448,"height":1086,"mode":"RGB","sha256":"8fb64813605ed737c8af74ababcfc61cee84d59689c0765495af3202e80613cb","usage":"scene"},{"path":"MAP12-6/event_ice_king_freezing_world.png","width":1672,"height":941,"mode":"RGB","sha256":"2634ff9eb009a85787d7fd32d47d3b0fc62d2573e70318e73d95c15fe4b6f652","usage":"scene"},{"path":"MAP12-6/event_ice_king_despair.png","width":1672,"height":941,"mode":"RGB","sha256":"a99a27584fe4601da0fb0d55d8c19ffd547960d729ffd9add772887ecf8cbeed","usage":"scene"},{"path":"MAP12-6/event_ancient_peaceful_kingdom.png","width":1448,"height":1086,"mode":"RGB","sha256":"b07cfd413713a1313533855c7a0ef8036c14225235e6801e17561ecf63eb5ef2","usage":"scene"},{"path":"MAP12-6/event_ancient_ruined_town.png","width":1448,"height":1086,"mode":"RGB","sha256":"ec32802d2166add617947b1d3d575204a7c7884a4f7c66144ce354f6025d5f82","usage":"scene"},{"path":"MAP12-7/event_allies_frozen.png","width":1672,"height":941,"mode":"RGB","sha256":"502aaa4d6018da32b6a7678b340acd5a8cfdd3a12341acc0b68997cf26060c65","usage":"scene"},{"path":"MAP12-7/event_bond_crystal_awakening.png","width":1448,"height":1086,"mode":"RGB","sha256":"6a6cf1eb1494e5de7bcb1e4ccc2292e0b685501cbc2a2a7bdbabf016eae251fa","usage":"scene"},{"path":"MAP12-7/event_ice_palace_restored.png","width":1672,"height":941,"mode":"RGB","sha256":"31e23d8981e1a6814d863f234f021f9ef56fd8377a46ad9b1f739b0da22150f4","usage":"scene"},{"path":"MAP12-7/event_ice_king_restored.png","width":1122,"height":1402,"mode":"RGBA","sha256":"95aab84bc8d527aa0f338f8c54a0dcd4131e9823c0a83705e6c12e702aae9f4b","usage":"scene"},{"path":"MAP12-7/event_ice_king_polar_bear_reunion.png","width":1671,"height":941,"mode":"RGB","sha256":"c44964ebfa4a9f731a8514b79634550ad67c18c62070972a69fead30a3624ce1","usage":"scene"}],"portraits":{"event_young_polar_bear.png":"MAP11-3/event_young_polar_bear.png","event_ice_king_young.png":"MAP11-3/event_ice_king_young.png"},"events":{"map11_3":{"title":"MAP11-3｜失われた約束","trigger":"11-3の初回ボス戦勝利後、クリア画面より前","bgm":"memory_snow","next":"進化アイテム「古代の氷晶」付与 → MAP11-3クリア","slides":[{"image":"MAP11-3/event_polar_bear_rescue.png","heading":"雪の森での出会い","transition":"fade","lines":[{"who":"ものがたり","text":"きかいの きろくから、むかしの ゆきの もりが うつしだされた。"},{"who":"若い氷の王","text":"こんな ところに、こどもが……。ひとりなのか？"},{"who":"幼いシロクマ","text":"……くぅ……。"},{"who":"若い氷の王","text":"もう だいじょうぶだ。わたしが おまえを まもろう。"}]},{"image":"MAP11-3/event_memory_crystal_gift.png","heading":"大切な贈り物","transition":"fade","lines":[{"who":"ものがたり","text":"それから ふたりは、いっしょに すごすように なった。"},{"who":"若い氷の王","text":"おまえに、これを あげよう。"},{"who":"シロクマ","text":"わあ！ きれいな こおり！"},{"who":"若い氷の王","text":"わたしたちの おもいを、いつまでも のこしてくれる。"},{"who":"シロクマ","text":"ぼくたち、ずっと いっしょだよね！"},{"who":"若い氷の王","text":"ああ。やくそくだ。"}]},{"image":"MAP11-3/event_polar_bear_memories.png","heading":"ずっといっしょ","transition":"fade","lines":[{"who":"ものがたり","text":"シロクマは せいちょうし、こおりの おうと ともに せかいを まもった。"},{"who":"シロクマ","text":"……おもいだした。"},{"who":"シロクマ","text":"あのひとは、ぼくの たいせつな しゅじんで……いちばんの ともだちだったんだ！"},{"who":"シロクマ","text":"こんどは、ぼくが たすける ばんだ！"}]}]},"map12_6":{"title":"MAP12-6｜王の悲しみ","trigger":"12-6初回のバトル前イベント","bgm":"ancient_peace_to_sorrow","next":"氷獄の暴君（第2形態）とボス戦へ","slides":[{"image":"MAP12-6/event_ancient_peaceful_kingdom.png","heading":"守りたかった王国","transition":"fade","lines":[{"who":"ものがたり","text":"ずっと むかし、こおりの おうは ひとびとを まもっていた。"},{"who":"氷の王","text":"これが、わたしの まもりたい せかいだ。"}]},{"image":"MAP12-6/event_ancient_ruined_town.png","heading":"争いのあと","transition":"fade","lines":[{"who":"ものがたり","text":"しかし あらそいは おわらず、まちは こわれてしまった。"},{"who":"氷の王","text":"また……まもれなかった……。"}]},{"image":"MAP12-6/event_ice_king_sorrow.png","heading":"王の悲しみ","transition":"fade","lines":[{"who":"氷の王","text":"わたしには、ちからが あるのに……。"},{"who":"ものがたり","text":"おうは だれよりも ふかく かなしんだ。"}]},{"image":"MAP12-6/event_ice_king_despair.png","heading":"胸に秘めた願い","transition":"blackout","lines":[{"who":"氷の王","text":"もう……だれも うしないたくない……。"},{"who":"氷の王","text":"すべての じかんを とめれば……。"}]},{"image":"MAP12-6/event_ice_king_freezing_world.png","heading":"世界を凍らせる力","transition":"blackout","lines":[{"who":"氷の王","text":"だれも あらそわず、だれも きずつかない。"},{"who":"シロクマ","text":"やめて！ それじゃ みんな うごけなく なっちゃう！"},{"who":"氷の王","text":"それでも……もう、だれも うしないたくないのだ……！"}]},{"image":"MAP12-6/event_ice_king_farewell.png","heading":"封印の直前","transition":"fade","lines":[{"who":"シロクマ","text":"いやだ！ ぼくは にげない！"},{"who":"氷の王","text":"おまえだけでも……にげるのだ……。"},{"who":"ものがたり","text":"きおくが とぎれ、いまの おうきゅうへ もどった。"}]}]},"map12_7_seal":{"title":"MAP12-7｜絆の奇跡〈封印〉","trigger":"12-7の敵HPが初めて50%以下になったとき、一時停止","bgm":"final_seal","next":"20秒のKIZUNA入力 → 成功で戦闘再開／失敗は敗北","slides":[{"image":"MAP12-7/event_allies_frozen.png","heading":"氷獄の封印","transition":"blackout","lines":[{"who":"氷の王","text":"もう……だれも……きずつけさせぬ……！"},{"who":"ものがたり","text":"なかまたちが みどりの こおりに とじこめられた！"},{"who":"シロクマ","text":"みんな！ まってて！ かならず たすけるから！"}]},{"image":"MAP12-7/event_bond_crystal_awakening.png","heading":"絆の結晶","transition":"glow","lines":[{"who":"ものがたり","text":"きおくの けっしょうが、つよく かがやきはじめた。"},{"who":"シロクマ","text":"たいせつな ものは、とじこめるんじゃない。しんじて、まもるものなんだ！"},{"who":"ものがたり","text":"きおくの けっしょうが「きずなの けっしょう」に へんかした！"}]}]},"map12_7_end":{"title":"MAP12-7｜絆の奇跡〈和解〉","trigger":"KIZUNA成功後にバトル再開し、12-7の敵HPが0になった後","bgm":"reunion_and_ending","next":"12-7初回クリア・エンディング解放","slides":[{"image":"MAP12-7/event_ice_king_restored.png","heading":"王が元の姿に","transition":"whiteflash","lines":[{"who":"ものがたり","text":"みどりの こおりが くだけ、こおりの おうが もとの すがたに もどった。"},{"who":"氷の王","text":"……ここは……。わたしは……いきているのか……？"}]},{"image":"MAP12-7/event_ice_king_polar_bear_reunion.png","heading":"何千年ぶりの再会","transition":"fade","lines":[{"who":"シロクマ","text":"よかった……！ おかえり！"},{"who":"氷の王","text":"すまなかった……。わたしは、たいせつな ものを まちがえていた。"},{"who":"シロクマ","text":"むかし、きみが ぼくを たすけてくれたからだよ！"},{"who":"氷の王","text":"このこを、ここまで つれてきてくれて ありがとう。"}]},{"image":"MAP12-7/event_ice_palace_restored.png","heading":"新しい未来","transition":"fade","lines":[{"who":"ものがたり","text":"おうきゅうを おおっていた みどりの こおりが とけ、ひかりが もどった。"},{"who":"シロクマ","text":"ぼくには、たいせつな ともだちが たくさん できたんだ！"},{"who":"ものがたり","text":"こおりの おうは おうこくに のこり、シロクマたちの ぼうけんは つづく。"}]}]}},"notes":{"actualBgmIncluded":false,"actualGameSaveWrites":false,"doNotChangeApprovedImages":true,"eventNumberInGame":{"11-3":"afterWin","12-6":"beforeBattle","12-7":"at50Percent_and_afterWin"}}};
+
+
+</script>
+<script id="rm2-new-chapter-game">
+/*
+ * ローマ字モンスター２ 追加新章 MAP9-12 統合確認版 (2026-11-28)
+ * 既存MAP1-8の画面・操作・画像・保存形式を維持し、共通画面と戦闘処理へ接続。
+ * 正式採用の長文120問を維持。全16戦のブラウザ入力試験済み。iPad実機は未検証。
+ * GitHub Pagesには未公開。実セーブと実機の確認範囲は同梱レポートを参照。
+ */
+(function(){
+'use strict';
+const PREFIX='./new_chapter/';
+const QA_PREVIEW=(location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname) || /^192\.168\./.test(location.hostname) || /^10\./.test(location.hostname) || /^172\.(1[6-9]|2\d|3[01])\./.test(location.hostname)) && new URLSearchParams(location.search).has('rm2newpreview');
+const OFFICIAL_QUESTIONS=window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS || null;
+const stageDefs=[
+ ['9-1','白銀の雪原','雪のキツネ','ice','characters/map09_enemy_01_snow_fox.png','stages/map09_stage_01_snowfield.png',180,false],
+ ['9-2','蒼氷の洞窟','氷晶のトカゲ','ice','characters/map09_enemy_02_ice_lizard.png','stages/map09_stage_02_ice_cave.png',180,false],
+ ['9-3','氷封の山頂','巨大な雪男','ice','characters/map09_boss_01_giant_yeti.png','stages/map09_stage_03_mountain_gate.png',300,true],
+ ['10-1','天空への参道','光のハヤブサ','light','characters/map10_enemy_01_light_falcon.png','stages/map10_stage_01_sky_approach.png',200,false],
+ ['10-2','光輝の回廊','聖なる石像兵','light','characters/map10_enemy_02_sacred_stone_guard.png','stages/map10_stage_02_radiant_corridor.png',200,false],
+ ['10-3','聖光の祭壇','黄金のグリフォン','light','characters/map10_boss_01_golden_griffin.png','stages/map10_stage_03_sacred_altar.png',350,true],
+ ['11-1','忘れられた機械街','歯車のクモ','earth','characters/map11_enemy_01_gear_spider.png','stages/map11_stage_01_abandoned_city.png',220,false],
+ ['11-2','古代動力炉','電磁のサソリ','thunder','characters/map11_enemy_02_electromagnetic_scorpion.png','stages/map11_stage_02_power_reactor.png',220,false],
+ ['11-3','中央制御塔','古代機神ゴーレム','earth','characters/map11_boss_01_ancient_golem.png','stages/map11_stage_03_control_tower.png',400,true],
+ ['12-1','氷封の城門','氷鎖の騎士','ghost','characters/map12_enemy_01_ice_chain_knight.png','stages/map12_stage_01_ice_gate.png',250,false],
+ ['12-2','幽閉の回廊','氷牢のオオカミ','ghost','characters/map12_enemy_02_ice_prison_wolf.png','stages/map12_stage_02_confinement_corridor.png',250,false],
+ ['12-3','封印の牢獄','封印の大蛇','ghost','characters/map12_enemy_03_sealed_serpent.png','stages/map12_stage_03_sealed_prison.png',250,false],
+ ['12-4','封印の大門','氷獄の番人','ghost','characters/map12_enemy_04_ice_prison_guardian.png','stages/map12_stage_04_sealed_great_gate.png',300,true],
+ ['12-5','氷王の玉座','封印されし王','ice','characters/map12_boss_01_sealed_king.png','stages/map12_stage_05_ice_throne.png',350,true],
+ ['12-6','崩壊する王宮','氷獄の暴君','ice','characters/map12_boss_02_ice_tyrant.png','stages/map12_stage_06_falling_palace.png',400,true],
+ ['12-7','永遠の氷獄','永劫の氷獣',['ice','ghost'],'characters/map12_boss_03_eternal_ice_beast.png','stages/map12_stage_07_eternal_ice_prison.png',500,true]
+];
+const STAGE={}; stageDefs.forEach(([id,title,enemy,attr,image,bg,exp,boss])=>STAGE[id]={id,title,enemy,attr,image:PREFIX+image,bg:PREFIX+bg,exp,boss});
+const ORDER=stageDefs.map(v=>v[0]);
+const MAPS={9:{name:'氷雪の山脈',bg:PREFIX+'maps/map09_select_background.png',icon:'❄️'},10:{name:'光の神殿',bg:PREFIX+'maps/map10_select_background.png',icon:'✨'},11:{name:'失われた機械都市',bg:PREFIX+'maps/map11_select_background.png',icon:'⚙️'},12:{name:'氷獄の王宮',bg:PREFIX+'maps/map12_select_background.png',icon:'🏰'}};
+const iceImages=[1,2,3].map(i=>PREFIX+`characters/ally_ice_polar_bear_form_0${i}.png`);
+const ITEM={sacred:PREFIX+'items/item_01_sacred_ice_crystal.png',ancient:PREFIX+'items/item_02_ancient_ice_crystal.png',memory:PREFIX+'items/item_03_memory_crystal.png',bond:PREFIX+'items/item_04_bond_crystal.png'};
+const BEFORE={
+ '9-1':[['ものがたり','雪の なかに、こおりで ねむる シロクマを みつけた。'],['シロクマ','……ここは？ ぼくは……だれ……？'],['シロクマ','あの やまの むこうに、だいじな なにかが ある きがする。'],['シロクマ','ぼくも いっしょに たたかう！']],
+ '9-2':[['シロクマ','ここ、きたことが あるような……。'],['ものがたり','きおくの けっしょうが ひかり、みどりの こおりの おしろが うつる。'],['なぞの こえ','おまえだけでも……にげるのだ……！'],['シロクマ','いまの こえ……だれの こえだったの……？']],
+ '9-3':[['ものがたり','ゆきやまの ちょうじょうに、こだいの とびらが ある。'],['シロクマ','この もよう……どこかで みたような……。'],['ものがたり','おおきな ゆきおとこが とびらを まもっている！']],
+ '10-1':[['ものがたり','くもの うえの さんどうに、ふるい せきひが ある。'],['せきひ','ふたつの わざわいを ふうじるため、ひかりの ちからを ここに のこす。'],['シロクマ','ふたつの わざわい……？']],
+ '10-2':[['ものがたり','かべがに、かんむりの ひとと しろい けものが えがかれている。'],['シロクマ','この しろい モンスター……ぼくに にている。'],['ものがたり','もうひとつの かべがには、やみと みどりの こおりの ふういんが えがかれていた。'],['せきぞうへい','しんでんの おくへ すすむ ものよ。その ちからを しめせ。']],
+ '10-3':[['グリフォン','よくぞ、ここまで たどりついた。'],['グリフォン','おまえは かつて せかいを まもった しゅごじゅうだ。'],['シロクマ','ぼくが……せかいを まもっていた……？'],['グリフォン','その ちからを、ためさせてもらおう！']],
+ '11-1':[['ものがたり','こだいの きかいの まちは、しずかに ねむっていた。'],['こだいの そうち','ふたつの ふういんは、ひとつの しくみで まもられている。'],['ものがたり','ぼうえい きかいの はぐるまの クモが うごきだした！']],
+ '11-2':[['こだいの そうち','こおりの おうに かんする きろくを さいせいします。'],['こだいの そうち','かつて せかいを まもった おうは、すべてを こおらせようとした。'],['シロクマ','ちがう……！ きっと、なにか りゆうが あったんだ！'],['こだいの そうち','りゆうの きろくは はそんしています。']],
+ '11-3':[['ものがたり','ちゅうおう せいぎょとうが、さいごの きろくを まもっている。'],['シロクマ','ぼくの きおくが、この さきに ある！']],
+ '12-1':[['ものがたり','みどりの こおりに おおわれた おうきゅうに たどりついた。'],['シロクマ','まちがいない……ここだよ。'],['こおりの きし','おうの ねむりを じゃまする ものは、とおさぬ。']],
+ '12-2':[['ものがたり','かいろうには、いきたまま こおりに とじこめられた なかまが いた。'],['シロクマ','まだ、いのちを かんじる。みんなを たすけたい！'],['こおりの オオカミ','おうの もとへは……いかせぬ……。']],
+ '12-3':[['ものがたり','ちかの ろうごくに、おうの こえが ひびく。'],['こおりの おう','……ここから さるのだ。'],['シロクマ','ぼくだよ！ きみを たすけに きたんだ！'],['こおりの おう','……かえるのだ……。']],
+ '12-4':[['こおりの ばんにん','わたしは、おうの さいごの ばんにん。'],['シロクマ','ぼくは もういちど あのひとと はなしたい！'],['こおりの ばんにん','その おもいが ほんものならば、わたしを こえて ゆけ！']],
+ '12-5':[['ものがたり','こおりの おうが ぎょくざから たちあがる。'],['シロクマ','……やっと あえた！ いっしょに かえろう！'],['こおりの おう','いきて……いたのか……。よかった……。'],['こおりの おう','だが わたしには、まだ やるべき ことが ある。'],['シロクマ','こんどこそ、ぼくが きみを とめる！']],
+ '12-6':[['シロクマ','きみを たすけたいんだ！'],['こおりの おう','おまえは……わたしが なにを みてきたのか しらない。']],
+ '12-7':[['ものがたり','こおりの おうは、ふういんの ちからで こだいの ひょうじゅうに かわっていた。'],['シロクマ','こんどは、ぼくが きみを まもる ばんだ！']]
+};
+const AFTER={
+ '9-1':[['シロクマ','こおりの なかに、あおい けっしょうが ある。'],['シロクマ','これ、ずっと むかしから しっている きがする……。'],['ものがたり','きおくの けっしょうを てにいれた！']],
+ '9-2':[['シロクマ','さっきの こえの ひとに、もういちど あいたい。'],['ものがたり','ちょうじょうに おおきな とびらが みえる。']],
+ '9-3':[['ものがたり','シロクマが とびらに ふれると、こだいの ちからが ひかりだした。'],['シロクマ','ぼくの ちから……？'],['ものがたり','とびらが ひらき、ひかりの しんでんへの みちが あらわれた！']],
+ '10-1':[['シロクマ','ふたつの わざわい……。もっと しらべてみよう。']],
+ '10-2':[['せきぞうへい','その ちから、たしかに みとめた。'],['シロクマ','ぼくは、だれかと いっしょに ここを まもっていたのかな……。']],
+ '10-3':[['グリフォン','この ひょうしょうで、ねむる ちからを とりもどせ。'],['ものがたり','せいこうの ひょうしょうを てにいれた！'],['ものがたり','こだいの きかいとしへの てんそうそうちが うごきはじめた。']],
+ '11-1':[['こだいの そうち','こおりの ふういんの きろくは、どうりょくろに あります。']],
+ '11-2':[['こだいの そうち','こおりの しゅごじゅうの きろくは、ちゅうおう せいぎょとうに あります。'],['シロクマ','いこう！ ぼく、ぜんぶ おもいだしたい！']],
+ '12-1':[['こおりの きし','……おうを……たのむ……。'],['ものがたり','こおりの くさりが くだけ、もんが ひらいた。']],
+ '12-2':[['こおりの オオカミ','しろき しゅごじゅう……おうを すくって……。'],['シロクマ','ぜったいに たすけるよ！']],
+ '12-3':[['シロクマ','この さきに、ぼくの しゅじんが いる！'],['ものがたり','おおきな くさりの おとが きこえた。']],
+ '12-4':[['こおりの ばんにん','おうを、ほんとうの すがたに もどしてくれ……。'],['ものがたり','さいごの おおもんが ひらいた！']],
+ '12-5':[['こおりの おう','なぜ……おまえたちは あきらめない……。'],['ものがたり','おうの くさりが くだけ、こおりの ちからが ふくらむ。']],
+ '12-6':[['こおりの おう','……つよく なったな。'],['シロクマ','きみが そだててくれたからだよ！'],['ものがたり','ふういんの ちからが ぼうそうし、おうは こだいの ひょうじゅうに へんかした！']]
+};
+
+// MAP9-12 questions are loaded from approved_questions.js.
+// The 2026-11-27 long-form question set is user-approved; iPad tests remain pending.
+// Existing sentence questions remain fallback for QA only.
+// Strictly validate approved source data; partial or malformed sets never unlock release mode.
+function validOfficialSet(source){
+ if(!Array.isArray(source)||source.length!==30)return false;
+ if(!source.every(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==='string'&&v.trim().length>0)))return false;
+ return new Set(source.map(q=>q[0].replace(/\s+/g,'').normalize('NFKC'))).size===30;
+}
+function officialReady(){return Object.keys(MAPS).every(num=>validOfficialSet(OFFICIAL_QUESTIONS?.[num]));}
+function releaseBlocked(){return !approvedQuestionsLoaded&&!QA_PREVIEW;}
+function notifyMissingQuestions(){alert('承認済みの正式120問が未登録のため、追加新章はまだ公開できません。開発用プレビューでは仮問題を使用できます。');}
+function injectQuestions(){
+ const questionSets={};
+ for(const id of ORDER){
+  const num=id.split('-')[0];
+  const source=OFFICIAL_QUESTIONS&&OFFICIAL_QUESTIONS[num];
+  const valid=validOfficialSet(source);
+  questionSets[id]=valid?source:SENTENCE_QUESTIONS;
+  STAGES[id]=questionSets[id];
+ }
+ return Object.keys(MAPS).every(num=>validOfficialSet(OFFICIAL_QUESTIONS?.[num]));
+}
+let approvedQuestionsLoaded=false;
+const UI={};
+function $id(id){return document.getElementById(id);}
+function isNew(id=GameState.currentStage){return !!STAGE[String(id)];}
+function pData(){GameState.progress ||= {}; GameState.progress.rm2NewChapter ||= {seen:{},items:{},wonKizuna:false}; const p=GameState.progress.rm2NewChapter; p.seen ||= {};p.items ||= {};return p;}
+function hasSeen(key){return !!pData().seen[key];}
+function setSeen(key){pData().seen[key]=true;Save.write();}
+function saveItem(key){const p=pData();p.items[key]=true;Save.write();}
+function hasItem(key){return !!pData().items[key];}
+function saveSafely(){Save.write();}
+function bgFor(id){return STAGE[id]?.bg||MAPS[9].bg;}
+function imageFor(id){return STAGE[id]?.image||'';}
+function updateKeyboardLayout(){
+ const battle=$id('battle');if(!battle)return;
+ const active=isNew()&&battle.classList.contains('active');
+ const vv=window.visualViewport,height=vv?.height||window.innerHeight;
+ const keyboard=active&&window.innerHeight-height>120;
+ battle.classList.toggle('rm2nc-compact',active&&height<=650);
+ battle.classList.toggle('rm2nc-keyboard',keyboard);
+ if(active){battle.style.setProperty('--rm2nc-viewport-height',height+'px');battle.style.setProperty('--rm2nc-viewport-top',(vv?.offsetTop||0)+'px');}
+ if(isNew())battle.classList.toggle('keyboard-open',keyboard);
+ const special=$id('rm2nc-kizuna');
+ if(special){
+  const visible=special.classList.contains('active');
+  special.classList.toggle('rm2nc-compact-input',visible&&height<=500);
+  special.classList.toggle('rm2nc-keyboard',visible&&window.innerHeight-height>120);
+  special.style.setProperty('--rm2nc-viewport-height',height+'px');special.style.setProperty('--rm2nc-viewport-top',(vv?.offsetTop||0)+'px');
+ }
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function mapUnlocked(num){if(QA_PREVIEW)return true; if(!GameState.progress?.trueEndingCompleted)return false; if(num===9)return true; return !!(GameState.progress?.clearedStages||[]).includes(`${num-1}-${num===12?3:3}`) || !!(GameState.progress?.unlockedStages||[]).includes(`${num}-1`);}
+function stageUnlocked(id){if(QA_PREVIEW)return true;if(!mapUnlocked(Number(id.split('-')[0])))return false;if(id==='9-1')return true;return (GameState.progress.unlockedStages||[]).includes(id);}
+function updateNewButton(){
+ const list=$id('rm2AdventureListV385');if(!list)return;
+ for(const no of [9,10,11,12]){
+  const btn=$id('map'+no+'Btn');if(!btn)continue;
+  const ready=mapUnlocked(no)&&!releaseBlocked();
+  btn.style.display=ready?'block':'none';btn.disabled=!ready;
+  // Keep the secret map before MAP9 even when the legacy renderer moves it.
+  list.appendChild(btn);
+ }
+}
+function openMaps(){
+ showAdventureV27();
+ const current=$id('map'+activeMap+'Btn');
+ current?.focus({preventScroll:true});current?.scrollIntoView({block:'nearest'});
+}
+let activeMap=9;
+function openStages(no){
+ if(!MAPS[no]||!mapUnlocked(no)||releaseBlocked())return;
+ activeMap=no;const m=MAPS[no],root=$id('rm2nc-stages');
+ $id('rm2nc-map-number').textContent='MAP '+no;$id('rm2nc-map-title').textContent=m.name;
+ $id('rm2nc-map-icon').textContent=m.icon;
+ const themes={9:['#64acd9','#2673a1','#e1f3ff'],10:['#e3bd51','#96701e','#fff7d5'],11:['#b29a74','#736347','#f4eede'],12:['#ab8cd1','#665098','#f1e9fa']};
+ ['accent','deep','pale'].forEach((key,i)=>root.style.setProperty('--rm2-s-'+key,themes[no][i]));
+ root.style.setProperty('--rm2nc-map-art',`url("${new URL(m.bg,location.href).href}")`);
+ const grid=$id('rm2nc-stage-grid');grid.innerHTML='';
+ for(const stage of ORDER.filter(x=>x.startsWith(no+'-'))){
+  const info=STAGE[stage],ready=stageUnlocked(stage);if(!ready)continue;
+  const b=document.createElement('button');b.type='button';b.className='rm2StageEntry'+(info.boss?' rm2StageBoss':'');b.dataset.s=stage;
+  const stars=Math.max(0,Math.min(3,Number(GameState.progress.stageStars?.[stage])||0));
+  b.innerHTML=`<span class="rm2StageNum">${stage}</span><span class="rm2StageText"><span class="rm2StageName">${info.title}${info.boss?'<span class="rm2StageBadge">BOSS</span>':''}</span></span><span class="rm2StageRight"><span class="stageStars"><span class="earnedStars">${'★'.repeat(stars)}</span><span class="emptyStars">${'☆'.repeat(3-stars)}</span></span><span class="rm2StageArrow">›</span></span>`;
+  b.addEventListener('click',()=>enterStage(stage));grid.appendChild(b);
+ }
+ Screens.show('rm2nc-stages');grid.scrollTop=0;
+}
+function updateItemPanel(){
+ const grid=$id('rm2ItemsGrid');if(!grid)return;
+ grid.querySelectorAll('[data-rm2nc-item]').forEach(el=>el.remove());
+ const p=GameState.progress?.rm2NewChapter;if(!p)return;
+ const crystals=[['memory','きおくの けっしょう'],['sacred','せいこうの ひょうしょう'],['ancient','こだいの ひょうしょう'],['bond','きずなの けっしょう']];
+ for(const [key,name] of crystals){
+  if(!p.items?.[key]||(key==='memory'&&p.items?.bond)||(key==='sacred'&&!(GameState.progress.evolutionItems?.ice>0))||(key==='ancient'&&!(GameState.progress.thirdEvolutionItems?.ice>0)))continue;
+  const button=document.createElement('button');button.type='button';button.className='rm2ItemSlot found';button.dataset.rm2ncItem=key;
+  button.innerHTML=`<div class="rm2ItemArt"><img src="${ITEM[key]}" alt="${name}"></div><span class="rm2ItemLetter">${name}</span>`;
+  button.onclick=()=>{$id('rm2ItemsInfo').textContent=name+(key==='sacred'||key==='ancient'?'。モンスターの がめんで シロクマを しんかさせられるよ。':'。シロクマと おうの たいせつな おもいが こめられている。');};
+  grid.appendChild(button);
+ }
+}
+function joinBear(){const p=GameState.progress;p.companions ||= [];if(!p.companions.includes('ice'))p.companions.push('ice');p.evolutionStage ||= {};p.evolutionItems ||= {};p.thirdEvolutionItems ||= {};p.evolutionStage.ice ||= 1;p.evolutionItems.ice ||= 0;p.thirdEvolutionItems.ice ||= 0;saveSafely();}
+function enterStage(stage){
+ if(releaseBlocked()){notifyMissingQuestions();return;}
+ if(!stageUnlocked(stage))return;
+ GameState.currentStage=stage;
+ // Heal legacy partial saves in which joining was seen but the party was not saved.
+ if(hasSeen('9-1:before')&&!Companions.available().includes('ice'))joinBear();
+ const before=()=>PreBattle.open(stage);
+ if(stage==='9-1' && !hasSeen('9-1:before')){
+  const bridge=[['ものがたり','せかいに へいわが もどったころ、きたの やまから ふしぎな ひかりが とどいた。'],['ものがたり','なかまたちと、ゆきやまへ むかうと……。']];
+  playText(stage,bridge,()=>playText(stage,BEFORE[stage],()=>{joinBear();setSeen('9-1:before');before();}),false,'starter');return;
+ }
+ if(stage==='12-6' && !hasSeen('12-6:before')){
+  playText(stage,BEFORE[stage],()=>playImages('map12_6',()=>{setSeen('12-6:before');before();}));return;
+ }
+ if(!hasSeen(stage+':before')){
+  playText(stage,BEFORE[stage],()=>{setSeen(stage+':before');before();});return;
+ }
+ before();
+}
+
+// Reuse the original EventScene, dialogue controls and memory list.
+let scene=null,eventTransitionToken=0;
+function playText(stage,lines,done,after=false,companion='ice'){
+ const slide={textOnly:true,companion,image:bgFor(stage),heading:STAGE[stage]?.title||'おもいで',transition:'fade',lines:(lines||[]).map(([who,text])=>({who,text}))};
+ playSlides([slide],done,stage,stage);
+}
+function playImages(key,done){
+ const ev=window.RM2_EVENT_DATA?.events?.[key];
+ if(!ev){console.error('Missing event',key);done?.();return;}
+ playSlides(ev.slides.map(sl=>({...sl,image:PREFIX+sl.image})),done,ev.title,GameState.currentStage);
+}
+function playSlides(slides,done,title,stage){
+ if(!slides.length){done?.();return;}
+ eventTransitionToken++;
+ scene={slides,slide:0,done,title,stage};
+ renderSlide();
+}
+function renderSlide(){
+ if(!scene)return;
+ const sl=scene.slides[scene.slide],token=++eventTransitionToken;
+ EventScene.reset();Screens.show('eventScene');
+ const root=$id('eventScene'),art=$id('rm2nc-cinematic-art');
+ root.classList.add('rm2nc-story');
+ root.classList.toggle('rm2nc-blackout',sl.transition==='blackout');
+ root.classList.toggle('rm2nc-flash',sl.transition==='whiteflash');
+ root.classList.toggle('rm2nc-glow',sl.transition==='glow');
+ $id('rm2nc-event-skip').hidden=false;
+ EventScene.setBackground('grass');
+ if(sl.textOnly){
+  art.hidden=true;
+  const world=$id('eventWorld');world.style.backgroundImage=`url("${sl.image}")`;
+  EventScene.showHero();
+  if(sl.companion==='starter')EventScene.showPartner();
+  else{
+   rm2Image($id('eventPartnerSprite'),iceImages[Math.max(0,Evolution.stage('ice')-1)],'こおりの シロクマ','event');
+   document.querySelector('#eventPartner .eventLabel').textContent='シロクマ';$id('eventPartner').classList.add('show');
+  }
+ }else{
+  art.hidden=false;
+  const img=$id('rm2nc-event-image');img.removeAttribute('src');img.alt=sl.heading||'ものがたりの え';
+  const preload=new Image();preload.onload=()=>{if(scene&&eventTransitionToken===token){img.src=sl.image;}};
+  preload.onerror=()=>{if(scene&&eventTransitionToken===token)console.error('Event image failed',sl.image);};
+  preload.src=sl.image;
+ }
+ EventScene.title(sl.heading||scene.title||'');
+ EventScene.dialogue(sl.lines||[],()=>{
+  if(!scene||eventTransitionToken!==token)return;
+  if(scene.slide+1<scene.slides.length){scene.slide++;renderSlide();}else finishSlide();
+ });
+}
+function finishSlide(){
+ if(!scene)return;
+ const done=scene.done;scene=null;eventTransitionToken++;
+ $id('rm2nc-cinematic-art').hidden=true;$id('rm2nc-event-skip').hidden=true;
+ $id('eventScene').classList.remove('rm2nc-story','rm2nc-blackout','rm2nc-flash','rm2nc-glow');
+ document.querySelector('#eventPartner .eventLabel').textContent='相棒';
+ EventScene.reset();done?.();
+}
+function extendOriginalMemories(){
+ const list=$id('rm2MemoriesList');if(!list)return;
+ list.querySelectorAll('[data-rm2nc-memory]').forEach(el=>el.remove());
+ const seen=GameState.progress?.rm2NewChapter?.seen||{};
+ const special={'11-3:after':'map11_3','12-6:before':'map12_6','12-7:seal':'map12_7_seal','12-7:after':'map12_7_end'};
+ for(const no of [9,10,11,12]){
+  const group=document.createElement('div');group.className='rm2MemoryMap';group.dataset.rm2ncMemory=String(no);
+  const heading=document.createElement('h3');heading.textContent=`MAP ${no}　${MAPS[no].name}`;group.appendChild(heading);
+  for(const stage of ORDER.filter(id=>id.startsWith(no+'-'))){
+   for(const part of ['before','seal','after']){
+    const flag=stage+':'+part;if(!seen[flag])continue;
+    const eventKey=special[flag],lines=part==='before'?BEFORE[stage]:AFTER[stage];
+    if(!eventKey&&!lines?.length)continue;
+    const button=document.createElement('button');button.type='button';button.className='rm2MemoryBtn';button.dataset.memoryKey=flag;
+    const label=eventKey?window.RM2_EVENT_DATA.events[eventKey].title.split('｜').pop():STAGE[stage].title;
+    const kind=part==='before'?'たたかう まえ':part==='seal'?'ふういん':'たたかった あと';
+    button.innerHTML=`<span class="rm2MemoryIcon">📖</span><span class="rm2MemoryLabel">${stage}　${escapeHtml(label)}</span><span class="rm2MemoryKind">${kind}</span><span class="rm2MemoryArrow">▶</span>`;
+    button.onclick=()=>{
+     const done=()=>Screens.show('rm2Memories');
+     if(eventKey)playImages(eventKey,done);else playText(stage,lines,done,part==='after');
+    };
+    group.appendChild(button);
+   }
+  }
+  if(group.childElementCount>1){list.querySelector('#rm2MemoriesEmpty')?.remove();list.appendChild(group);}
+ }
+}
+function replayMenu(){RM2Memories.render();Screens.show('rm2Memories');}
+
+let currentSpecial={stage:'',triggered:false};
+const native={};
+function registerBaseIntegration(){
+ approvedQuestionsLoaded=injectQuestions();
+ const originalEnemyCount=Object.keys(MONSTER_DB).length;
+ const originalCompanionCount=COMPANION_DEX_V208.length*3;
+ // Companion added to the shared party and native monster / evolution / dex screens.
+ Companions.all.ice={id:'ice',icon:'❄️',name:'こおりの シロクマ',attribute:'❄️ こおり'};
+ COMPANION_DEX_V208.push({id:'ice',name:'こおりの シロクマ',color:'#78bfed'});
+ RM2_EVOLUTION_ITEM_IMAGES.ice=[ITEM.sacred,ITEM.ancient];
+ if(!CompanionNicknameV392.ids.includes('ice'))CompanionNicknameV392.ids.push('ice');
+ // Append new dex numbers without renumbering any of the existing monsters.
+ const origCompanionDetail=MonsterDex.openCompanionDetail.bind(MonsterDex);
+ MonsterDex.openCompanionDetail=function(monster,stage){
+  if(monster.id!=='ice')return origCompanionDetail(monster,stage);
+  const descriptions=['きおくを なくしていた、こおりの シロクマ。なかまと ぼうけんを つづける。','せいこうの ひょうしょうで、ねむっていた ちからを とりもどした すがた。','こだいの ひょうしょうで しんかした、たいせつな ともだちを まもる しゅごじゅう。'];
+  this.showDetail({no:originalCompanionCount+originalEnemyCount+stage,name:monster.name+' 第'+stage+'進化',attr:this.attrLabel('ice'),color:monster.color,imageSrc:rm2CompanionImage('ice',stage),type:'なかまモンスター',area:stage===1?MAPS[9].name:'進化で すがたが変わる',desc:descriptions[stage-1]});
+ };
+ const origEnemyDetail=MonsterDex.openEnemyDetail.bind(MonsterDex);
+ MonsterDex.openEnemyDetail=function(monster){
+  const result=origEnemyDetail(monster),index=Object.keys(MONSTER_DB).indexOf(monster.id);
+  if(index<originalEnemyCount)$id('dexDetailNo').textContent='No.'+String(originalCompanionCount+index+1).padStart(3,'0');
+  return result;
+ };
+ const origComp=rm2CompanionImage;
+ rm2CompanionImage=function(id,stage){
+  const monster=Companions.info(id).id;
+  if(monster==='ice')return iceImages[Math.max(0,Math.min(2,(stage||1)-1))];
+  return origComp(id,stage);
+ };
+ const origEvolutionName=Evolution.itemName.bind(Evolution);
+ Evolution.itemName=function(id){if(id==='ice')return (this.stage('ice')===2?'こだいの ひょうしょう':'せいこうの ひょうしょう');return origEvolutionName(id);};
+ const origMonsterAttr=ElementSystem.monsterAttr.bind(ElementSystem);
+ ElementSystem.monsterAttr=function(key){if(key==='ice')return 'ice';return origMonsterAttr(key);};
+ const origMapAttr=ElementSystem.mapAttr.bind(ElementSystem);
+ ElementSystem.mapAttr=function(stage){return isNew(stage)?STAGE[stage].attr:origMapAttr(stage);};
+ const origMultiplier=ElementSystem.multiplierFor.bind(ElementSystem);
+ ElementSystem.multiplierFor=function(a,d){
+  if(Array.isArray(a)){const mult=a.map(x=>this.multiplierFor(x,d));return mult.includes(1.25)?1.25:mult.includes(1)?1:0.75;}
+  if(Array.isArray(d)){const mult=d.map(x=>this.multiplierFor(a,x));return mult.includes(1.25)?1.25:mult.includes(1)?1:0.75;}
+  if(a==='ice'&&d==='ghost')return 1.25;
+  if(a==='ghost'&&d==='ice')return 0.75;
+  return origMultiplier(a,d);
+ };
+ const origEnemy=CombatBalance.enemy.bind(CombatBalance);
+ CombatBalance.enemy=function(id,level){if(!isNew(id))return origEnemy(id,level);const p=this.player(level),boss=STAGE[id].boss;return {maxHP:p.attack*(boss?20:12.5),attack:p.attack,boss};};
+ const origIsBoss=StageRules.isBoss.bind(StageRules);
+ StageRules.isBoss=function(id){return isNew(id)?STAGE[id].boss:origIsBoss(id);};
+ const origReward=ExpSystem.reward.bind(ExpSystem);
+ ExpSystem.reward=function(stage){return isNew(stage)?STAGE[stage].exp:origReward(stage);};
+ const origClear=Progression.clearStage.bind(Progression);
+ Progression.clearStage=function(id){
+  if(!isNew(id))return origClear(id);
+  const p=GameState.progress;p.clearedStages ||= [];p.unlockedStages ||= [];
+  if(!p.clearedStages.includes(id))p.clearedStages.push(id);
+  const next=ORDER[ORDER.indexOf(id)+1];if(next&&!p.unlockedStages.includes(next))p.unlockedStages.push(next);
+  MonsterDex.discoverByStage(id);Save.write();
+ };
+ const origEnemyId=MonsterDex.enemyId.bind(MonsterDex);
+ MonsterDex.enemyId=function(stage){return isNew(stage)?'rm2new_'+stage.replace('-','_'):origEnemyId(stage);};
+ const origEnemyAttr=MonsterDex.enemyAttr.bind(MonsterDex);
+ MonsterDex.enemyAttr=function(m){if(m?.id?.startsWith('rm2new_'))return m.attr;return origEnemyAttr(m);};
+ const origAttrLabel=MonsterDex.attrLabel.bind(MonsterDex);
+ MonsterDex.attrLabel=function(id){if(Array.isArray(id))return id.map(x=>this.attrLabel(x)).join(' ＋ ');return id==='ice'?'❄️ 氷':id==='ghost'?'👻 ゴースト':origAttrLabel(id);};
+ for(const def of Object.values(STAGE)){
+  MONSTER_DB[MonsterDex.enemyId(def.id)]={id:MonsterDex.enemyId(def.id),name:def.enemy,area:MAPS[Number(def.id.split('-')[0])].name,color:'#82bfca',boss:def.boss,attr:def.attr,restoredImage:def.image,controlledImage:def.image};
+ }
+ const origBg=rm2StageBackground;
+ rm2StageBackground=function(stage){return isNew(stage)?bgFor(stage):origBg(stage);};
+ const origEnemyImage=rm2EnemyImage;
+ rm2EnemyImage=function(stage){return isNew(stage)?imageFor(stage):origEnemyImage(stage);};
+ const origEnemyMarker=EnemyAttributeMarker.attr.bind(EnemyAttributeMarker);
+ EnemyAttributeMarker.attr=function(stage){return isNew(stage)?(Array.isArray(STAGE[stage].attr)?'ghost':STAGE[stage].attr):origEnemyMarker(stage);};
+ const origBossColor=BossColorV199.isBoss.bind(BossColorV199);
+ BossColorV199.isBoss=function(stage){return isNew(stage)?STAGE[stage].boss:origBossColor(stage);};
+ // 新章では各問題の開始ごとに45秒/30秒の目盛りを表示する。
+ // 既存Battle.loadQuestion()がBattleTimer.reset()を呼び、目盛りを初期化するため
+ // 戦闘開始時だけの書き換えでは2問目以降に10秒表示へ戻ってしまう。
+ const origUpdateMarks=BattleTimer.updateMarks.bind(BattleTimer);
+ BattleTimer.updateMarks=function(){
+  if(!isNew())return origUpdateMarks();
+  const marks=document.querySelector('#battle .timerMarks');
+  if(!marks)return;
+  marks.replaceChildren();
+  const times=STAGE[GameState.currentStage].boss
+    ?['5秒 ヒント①','10秒 ヒント②','25秒 こたえ','30秒 ⚔️']
+    :['5秒 ヒント①','10秒 ヒント②','35秒 こたえ','45秒 ⚔️'];
+  for(const value of times){const span=document.createElement('span');span.textContent=value;marks.appendChild(span);}
+ };
+ // Other modules also consult BattleTimer.rules(). Keep the public rules
+ // consistent with the 45/30-second timer used by the new chapter.
+ // MAP1-8 keep their original rules unchanged.
+ const origTimerRules=BattleTimer.rules.bind(BattleTimer);
+ BattleTimer.rules=function(){
+  if(!isNew())return origTimerRules();
+  const boss=STAGE[GameState.currentStage].boss,limit=boss?30:45;
+  return {limit,hint1:5,hint2:10,answer:boss?25:35,damageFullUntil:limit/3,damageMediumUntil:limit*2/3};
+ };
+ // The original timer tick reads rules(); no separate new-chapter clock is needed.
+ const origTimerRender=BattleTimer.render.bind(BattleTimer);
+ BattleTimer.render=function(){
+  if(!isNew())return origTimerRender();
+  const b=GameState.battle,limit=STAGE[GameState.currentStage].boss?30:45,e=b.elapsed;
+  $id('timerBar').style.width=Math.max(0,100-e/limit*100)+'%';
+  const q=b.queue[b.qIndex];if(!q)return;
+  const answer=String(q[1]).toUpperCase();
+  $id('hintBox').textContent=e>=limit-(STAGE[GameState.currentStage].boss?5:10)?'💡 '+answer:e>=10?'💡 '+answer.slice(0,Math.max(2,Math.floor(answer.length/2)))+'…':e>=5?'💡 '+answer[0]+'…':' ';
+ };
+ const origLongQuestionLoader=Battle.loadQuestion.bind(Battle);
+ Battle.loadQuestion=function(){
+  const result=origLongQuestionLoader();
+  document.getElementById('battle')?.classList.toggle('rm2nc-long-question',isNew());
+  updateKeyboardLayout();
+  return result;
+ };
+ const origBattleStart=Battle.start.bind(Battle);
+ Battle.start=function(){
+  if(isNew()){currentSpecial={stage:GameState.currentStage,triggered:false};}
+  clearSpecialTimer();specialDeadline=0;
+  const val=origBattleStart();
+  // MAP9〜12だけ専用の敵サイズを適用。旧MAPの配置は変更しない。
+  const battleElement=$id('battle');
+  battleElement?.classList.toggle('rm2nc-boss',isNew() && STAGE[GameState.currentStage].boss);
+  battleElement?.classList.toggle('rm2nc-boss-huge',isNew() && ['12-6','12-7'].includes(GameState.currentStage));
+  if(isNew()){
+   BattleTimer.updateMarks();
+   const info=$id('battleInfo');if(info&&!approvedQuestionsLoaded){info.textContent='※ テスト用の仮問題です（正式120問の登録に不備があります）';}
+  }
+  return val;
+ };
+ const origStats=EvolutionStats.stats.bind(EvolutionStats);
+ EvolutionStats.stats=function(id,level){
+  const stats=origStats(id,level);
+  if(GameState.currentStage==='12-7'&&currentSpecial.unlocked&&$id('battle').classList.contains('active'))stats.attack=Math.round(stats.attack*1.25);
+  return stats;
+ };
+ const origRenderHP=Battle.renderHP.bind(Battle);
+ Battle.renderHP=function(){
+  const b=GameState.battle;
+  if(GameState.currentStage==='12-7'&&!currentSpecial.triggered&&b.enemyHP<=b.maxEnemyHP/2)b.enemyHP=b.maxEnemyHP/2;
+  return origRenderHP();
+ };
+ const origCorrect=Battle.correct.bind(Battle);
+ Battle.correct=function(){
+  if(!isNew())return origCorrect();
+  const b=GameState.battle;if(b.questionLocked)return;
+  // Damage, attacks, hit reactions and damage numbers all use the native pipeline.
+  const result=origCorrect();
+  if(GameState.currentStage==='12-7'&&!currentSpecial.triggered&&b.enemyHP<=b.maxEnemyHP/2){
+   currentSpecial.triggered=true;Battle.scheduleNext(450,beginSeal);
+  }
+  return result;
+ };
+ const origWin=Battle.win.bind(Battle);
+ Battle.win=function(){
+  if(!isNew())return origWin();
+  Battle.cancelPendingNext();BattleTimer.stop();GameState.battle.questionLocked=true;
+  const stage=GameState.currentStage,token=Battle.sessionToken,first=!(GameState.progress.clearedStages||[]).includes(stage);
+  if(stage==='12-7'&&!currentSpecial.unlocked)return;
+  $id('battleInfo').textContent='🎉 しょうり！';
+  function clearAndResults(){
+   if(GameState.currentStage!==stage||Battle.sessionToken!==token)return;
+   if(first){
+    if(stage==='9-1')saveItem('memory');
+    if(stage==='10-3'&&!GameState.progress.rm2NewChapter?.sacredGiven){GameState.progress.evolutionItems.ice=(GameState.progress.evolutionItems.ice||0)+1;pData().sacredGiven=true;saveItem('sacred');}
+    if(stage==='11-3'&&!GameState.progress.rm2NewChapter?.ancientGiven){GameState.progress.thirdEvolutionItems.ice=(GameState.progress.thirdEvolutionItems.ice||0)+1;pData().ancientGiven=true;saveItem('ancient');}
+    if(stage==='12-7'){saveItem('bond');pData().items.memory=false;pData().wonKizuna=true;Save.write();}
+   }
+   // The shared win/result pipeline owns EXP, stars, saving and its cancellable delay.
+   Screens.show('battle');origWin();
+  }
+  if(!first){clearAndResults();return;}
+  Battle.scheduleNext(550,()=>{
+   if(stage==='11-3'){playImages('map11_3',()=>{setSeen('11-3:after');clearAndResults();});return;}
+   if(stage==='12-7'){playImages('map12_7_end',()=>{setSeen('12-7:after');clearAndResults();});return;}
+   const lines=AFTER[stage]||[];
+   if(lines.length){playText(stage,lines,()=>{setSeen(stage+':after');clearAndResults();},true);return;}
+   clearAndResults();
+  });
+ };
+ const origStageReturn=StageReturn.show.bind(StageReturn);
+ StageReturn.show=function(stage){if(isNew(stage||GameState.currentStage)){openStages(Number((stage||GameState.currentStage).split('-')[0]));return;}return origStageReturn(stage);};
+}
+function beginSeal(){
+ Battle.cancelPendingNext();BattleTimer.stop();GameState.battle.questionLocked=true;
+ playImages('map12_7_seal',()=>{setSeen('12-7:seal');startKizuna();});
+}
+let specialTimer=null,specialRemaining=20,specialDeadline=0;
+function clearSpecialTimer(){if(specialTimer){clearInterval(specialTimer);specialTimer=null;}}
+function refreshSpecialTimer(){
+ if(!specialDeadline || !$id('rm2nc-kizuna').classList.contains('active'))return;
+ specialRemaining=Math.max(0,(specialDeadline-performance.now())/1000);
+ $id('rm2nc-kizuna-time').textContent=String(Math.ceil(specialRemaining));
+ if(specialRemaining<=0){clearSpecialTimer();specialFail();}
+}
+function startKizuna(){
+ specialRemaining=20;$id('rm2nc-kizuna-status').textContent='20びょう いないに「きずな」を にゅうりょく！';
+ $id('rm2nc-kizuna-typed').value='';$id('rm2nc-kizuna-time').textContent='20';Screens.show('rm2nc-kizuna');
+ clearSpecialTimer();specialDeadline=performance.now()+20000;
+ specialTimer=setInterval(refreshSpecialTimer,100);
+ setTimeout(()=>$id('rm2nc-kizuna-typed')?.focus(),80);
+}
+// バックグラウンド復帰時にも残り時間を実経過時間に合わせる。
+document.addEventListener('visibilitychange',refreshSpecialTimer);
+function specialInput(){
+ if(!$id('rm2nc-kizuna').classList.contains('active'))return;
+ if(performance.now()>=specialDeadline){specialFail();return;}
+ const input=$id('rm2nc-kizuna-typed'); const clean=input.value.normalize('NFKC').replace(/\s+/g,'').toUpperCase();
+ if(clean==='KIZUNA'||clean==='きずな'){
+  clearSpecialTimer();specialDeadline=0;currentSpecial.unlocked=true;
+  const b=GameState.battle;b.allyHP=b.maxAllyHP;
+  Screens.show('battle');b.questionLocked=false;Battle.next();Battle.renderHP();
+  $id('battleInfo').textContent='きずなの ちから！ HPかいふく・こうげきアップ！';return;
+ }
+ if(clean.length>=6 && clean!=='KIZUNA'&&clean!=='きずな'){
+  $id('rm2nc-kizuna-status').textContent='ちがう もじです。もういちど！';
+  input.select();
+ }
+}
+function specialFail(){
+ if(!$id('rm2nc-kizuna').classList.contains('active'))return;
+ clearSpecialTimer();specialDeadline=0;Battle.cancelPendingNext();BattleTimer.stop();GameState.battle.questionLocked=true;
+ // KIZUNA battle failure is intentionally a stage defeat. Previously earned items remain.
+ GameState.battle.allyHP=0;
+ alert('きずなが とどかなかった……。もういちど ちょうせんしよう！');
+ StageReturn.show('12-7');
+}
+function createScreens(){
+ document.body.insertAdjacentHTML('beforeend',`
+ <section class="screen center rm2StageView" id="rm2nc-stages" aria-label="ステージ選択">
+  <div class="card rm2StageCard">
+   <div class="rm2StageHeader"><button id="rm2nc-stages-back" class="rm2StageBack" type="button" aria-label="ぼうけんにもどる">←</button>
+    <div class="rm2StageHeaderTitle"><div class="rm2StageMapNumber" id="rm2nc-map-number"></div><div class="rm2StageMapTitle" id="rm2nc-map-title"></div><div class="rm2StageHeaderDescription">ステージを えらぼう</div></div><div class="rm2StageIcon" id="rm2nc-map-icon"></div>
+   </div><div class="rm2StageList" id="rm2nc-stage-grid"></div><div class="rm2StageFootnote">ステージを えらんで すすもう</div>
+  </div>
+ </section>
+ <section class="screen center" id="rm2nc-kizuna" aria-label="きずなのタイピング">
+  <div class="card rm2nc-kizuna-panel"><img src="${ITEM.bond}" alt="きずなの けっしょう"><h2>きずなを つなごう</h2>
+   <p>「きずな」を いれて なかまを たすけよう！</p><div class="rm2nc-big">きずな</div><p>のこり <strong id="rm2nc-kizuna-time">20</strong>びょう</p>
+   <input id="rm2nc-kizuna-typed" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="KIZUNA" aria-label="きずな を にゅうりょく"><div id="rm2nc-kizuna-status" role="status"></div>
+  </div>
+ </section>`);
+ const art=document.createElement('div');art.id='rm2nc-cinematic-art';art.hidden=true;
+ art.innerHTML='<img id="rm2nc-event-image" alt="ものがたりの え">';$id('eventWorld').prepend(art);
+ const skip=document.createElement('button');skip.type='button';skip.id='rm2nc-event-skip';skip.className='stop';skip.textContent='スキップ';skip.hidden=true;skip.onclick=finishSlide;$id('eventWorld').appendChild(skip);
+ const colors={9:['#c9e8ff','#9eddf3'],10:['#fff1ae','#ffe18a'],11:['#e8dccb','#b99873'],12:['#d9d0ff','#a4bce6']};
+ const mapList=$id('rm2AdventureListV385');
+ for(const no of [9,10,11,12]){
+  const m=MAPS[no],button=document.createElement('button');button.id='map'+no+'Btn';button.className='mapCard rm2AdventureMapBtnV385';button.type='button';button.style.display='none';
+  button.innerHTML=`<div class="mapLine" style="background:linear-gradient(135deg,${colors[no][0]} 0%,${colors[no][1]} 100%)"><div class="mapIconWrap">${m.icon}</div><div class="mapMeta"><div class="mapNo">MAP ${no}</div><div class="mapName">${m.name}</div><div class="mapDesc">${no===12?7:3}ステージ</div></div><div class="mapArrow">›</div></div>`;
+  button.onclick=()=>openStages(no);mapList.appendChild(button);
+ }
+ $id('rm2nc-stages-back').onclick=openMaps;
+ $id('rm2nc-kizuna-typed').addEventListener('input',specialInput);
+ $id('preBattleBack').addEventListener('click',e=>{if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();openStages(Number(GameState.currentStage.split('-')[0]));},true);
+ $id('resultNext').addEventListener('click',e=>{if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();openStages(Number(GameState.currentStage.split('-')[0]));},true);
+ const originalShow=Screens.show.bind(Screens);
+ Screens.show=function(screen){
+  if(screen!=='rm2nc-kizuna'){
+   $id('rm2nc-kizuna-typed').blur();
+   if(specialDeadline){clearSpecialTimer();specialDeadline=0;}
+  }
+  if(screen!=='eventScene'){
+   $id('eventScene').classList.remove('rm2nc-story','rm2nc-blackout','rm2nc-flash','rm2nc-glow');
+   art.hidden=true;skip.hidden=true;document.querySelector('#eventPartner .eventLabel').textContent='相棒';
+   if(scene){scene=null;eventTransitionToken++;}
+  }
+  const result=originalShow(screen);
+  updateKeyboardLayout();
+  if(screen==='map')updateNewButton();
+  if(screen==='rm2Memories')extendOriginalMemories();
+  if(screen==='rm2Items')updateItemPanel();
+  $id('preBattle').classList.toggle('rm2nc-party-five',Companions.available().length>4);
+  return result;
+ };
+ updateNewButton();
+}
+try{registerBaseIntegration();createScreens();window.RM2NewChapter={openMaps,openStages,replayMenu,updateKeyboardLayout,stageDefs:STAGE,approvedQuestionsLoaded,previewMode:QA_PREVIEW};}
+catch(e){console.error('[RM2 New Chapter] integration error',e);}
+})();
+
+
+</script>
