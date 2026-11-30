@@ -1,0 +1,81 @@
+/* New maps reuse the existing adventure, stage, dialogue, result and collection UI. */
+#rm2nc-stages.rm2StageView{
+ background:linear-gradient(145deg,#edf8fff2,var(--rm2-s-pale,#e1f3ff)),var(--rm2nc-map-art);
+ background-size:cover;background-position:center;
+ padding:20px!important;align-items:center;justify-content:center;min-height:100dvh;height:100dvh;overflow:hidden;
+}
+#rm2nc-stages .rm2StageFootnote{padding-top:9px}
+#rm2nc-stages .rm2StageList{scroll-padding:12px}
+#eventScene.rm2nc-story #eventSceneTitle{z-index:6;pointer-events:none}
+#rm2nc-cinematic-art{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(#b1dcf2,#2d4c66)}
+#rm2nc-cinematic-art[hidden]{display:none!important}
+#rm2nc-cinematic-art img{display:block;width:100%;height:100%;object-fit:contain}
+#rm2nc-event-skip{position:absolute;right:16px;top:16px;z-index:50;min-height:48px;min-width:96px;border:0;border-radius:14px;background:#fff;color:#425974;padding:10px 16px;font-size:16px;font-weight:900;box-shadow:0 4px 10px #0002}
+#rm2nc-event-skip[hidden]{display:none!important}
+#eventScene.rm2nc-blackout #rm2nc-cinematic-art:after,#eventScene.rm2nc-flash #rm2nc-cinematic-art:after{content:'';position:absolute;inset:0;background:#000;animation:rm2nc-fade .5s ease forwards}
+#eventScene.rm2nc-flash #rm2nc-cinematic-art:after{background:#fff}
+#eventScene.rm2nc-glow #rm2nc-cinematic-art img{filter:drop-shadow(0 0 16px #adebff)}
+@keyframes rm2nc-fade{from{opacity:1}to{opacity:0}}
+#rm2nc-kizuna{background:radial-gradient(ellipse at top,#fffbe8,#dff4ff);height:100dvh;overflow-y:auto;padding:18px}
+#rm2nc-kizuna .rm2nc-kizuna-panel{width:min(700px,94vw);border:2px solid #f1dda0;background:#fffdf6;color:#493b31;padding:24px;border-radius:28px}
+#rm2nc-kizuna img{width:100px;height:100px;object-fit:contain}
+#rm2nc-kizuna h2{font-size:30px;margin:8px 0}
+#rm2nc-kizuna p{font-size:20px;font-weight:800;margin:12px 0}
+#rm2nc-kizuna .rm2nc-big{font-size:38px;font-weight:1000;color:#425974}
+#rm2nc-kizuna input{width:min(90%,420px);min-height:56px;font-size:28px;letter-spacing:.12em;padding:10px;border:3px solid #86b8db;border-radius:14px;text-align:center;background:#fff;color:#24354c}
+#rm2nc-kizuna-status{margin-top:12px;font-size:16px;font-weight:800;min-height:24px}
+#battle.rm2nc-long-question #kana{font-size:clamp(20px,2.45vw,29px)!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#battle.rm2nc-long-question #typed{font-size:clamp(16px,2vw,23px)!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#battle.rm2nc-long-question #hintBox{overflow-wrap:anywhere;white-space:normal;line-height:1.25}
+#battle.rm2nc-boss #enemyIcon.rm2Image{width:clamp(206px,22vw,248px)!important;height:clamp(206px,22vw,248px)!important;max-width:100%!important;margin:0 auto!important}
+#battle.rm2nc-boss-huge #enemyIcon.rm2Image{width:clamp(250px,28vw,300px)!important;height:clamp(250px,28vw,300px)!important;max-width:100%!important}
+#battle.rm2nc-boss #enemyIcon.rm2Image img{width:100%!important;height:100%!important;object-fit:contain!important}
+.rm2-v393-impact[data-element="ice"]{--fx-color:#86dcff}
+.rm2-v393-impact[data-element="ghost"]{--fx-color:#ad99db}
+#preBattle.rm2nc-party-five .rm2PreBattleChoiceName{font-size:18px!important;overflow-wrap:anywhere}
+#preBattle.rm2nc-party-five .rm2PreBattleChoiceAttr{font-size:20px!important}
+#preBattle.rm2nc-party-five .rm2PreBattleChoice{min-width:0}
+#rm2ItemsGrid [data-rm2nc-item] .rm2ItemLetter{font-size:15px;white-space:normal}
+@media(max-width:800px){
+ #rm2nc-stages.rm2StageView{padding:12px!important}
+ #preBattle.rm2nc-party-five #preBattleChoices{display:flex!important;overflow-x:auto!important;justify-content:flex-start!important;max-width:100%;scroll-snap-type:x proximity}
+ #preBattle.rm2nc-party-five .rm2PreBattleChoice{flex:0 0 132px;scroll-snap-align:start}
+ #battle.rm2nc-boss #enemyIcon.rm2Image{width:150px!important;height:150px!important}
+ #battle.rm2nc-boss-huge #enemyIcon.rm2Image{width:185px!important;height:185px!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #rm2nc-kizuna{justify-content:flex-start; padding:4px}
+ #rm2nc-kizuna .rm2nc-kizuna-panel{margin:auto;padding:7px 16px}
+ #rm2nc-kizuna img{width:44px;height:44px}
+ #rm2nc-kizuna h2{font-size:20px;margin:2px}
+ #rm2nc-kizuna p{font-size:15px;margin:4px}
+ #rm2nc-kizuna .rm2nc-big{font-size:28px}
+ #rm2nc-kizuna input{min-height:48px;font-size:21px;padding:7px}
+ #rm2nc-kizuna-status{margin-top:5px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#rm2nc-cinematic-art:after{animation:none!important}}
+#eventScene.rm2nc-story #rm2nc-event-skip{position:absolute!important;top:16px!important;right:16px!important;left:auto!important;width:110px!important;min-height:48px!important;margin:0!important}
+#eventScene.rm2nc-story #eventDialogueNext{min-width:96px;min-height:44px}
+/* Keep the new chapter's controls and long answer visible above the keyboard. */
+#battle.rm2nc-compact{height:var(--rm2nc-viewport-height,100dvh)!important;min-height:var(--rm2nc-viewport-height,100dvh)!important;max-height:var(--rm2nc-viewport-height,100dvh)!important;overflow:hidden!important}
+#battle.rm2nc-keyboard{position:fixed!important;top:var(--rm2nc-viewport-top,0px)!important;left:0!important;width:100%!important}
+#battle.rm2nc-compact .topline{min-height:58px!important;flex:0 0 58px}
+#battle.rm2nc-compact #pauseBtn{min-height:44px;top:2px}
+#battle.rm2nc-compact #hintBox{min-height:30px!important;max-height:56px;overflow-y:auto;font-size:14px;padding:5px 10px}
+#battle.rm2nc-compact #battleInfo{min-height:20px!important;font-size:14px;line-height:20px}
+#battle.rm2nc-compact .arena{min-height:0!important;flex:1 1 0!important;align-items:center;transform:none!important}
+#battle.rm2nc-compact .problem{min-height:0!important;max-height:100%;overflow-y:auto;padding:8px 10px!important}
+#battle.rm2nc-compact #kana{font-size:20px!important;line-height:1.2!important}
+#battle.rm2nc-compact #typed{font-size:17px!important;line-height:1.2!important;min-height:25px!important;margin-top:6px!important;padding:4px!important}
+#battle.rm2nc-compact #enemyIcon.rm2Image,#battle.rm2nc-compact #allyIcon.rm2Image{width:140px!important;height:140px!important;min-height:0!important}
+#battle.rm2nc-compact .hp{margin-top:6px!important}
+#battle.rm2nc-compact #typingInput{position:absolute!important;top:auto!important;bottom:1px!important;left:1px!important;height:1px!important;min-height:1px!important;width:1px!important}
+#rm2nc-kizuna.rm2nc-keyboard{position:fixed;top:var(--rm2nc-viewport-top,0px);left:0;width:100%;height:var(--rm2nc-viewport-height)!important;min-height:var(--rm2nc-viewport-height)!important;max-height:var(--rm2nc-viewport-height)!important}
+#rm2nc-kizuna.rm2nc-compact-input{justify-content:flex-start;padding:4px}
+#rm2nc-kizuna.rm2nc-compact-input .rm2nc-kizuna-panel{margin:auto;padding:7px 16px}
+#rm2nc-kizuna.rm2nc-compact-input img{width:44px;height:44px}
+#rm2nc-kizuna.rm2nc-compact-input h2{font-size:20px;margin:2px}
+#rm2nc-kizuna.rm2nc-compact-input p{font-size:15px;margin:4px}
+#rm2nc-kizuna.rm2nc-compact-input .rm2nc-big{font-size:28px}
+#rm2nc-kizuna.rm2nc-compact-input input{min-height:48px;font-size:21px;padding:7px}
+#rm2nc-kizuna.rm2nc-compact-input #rm2nc-kizuna-status{margin-top:5px;font-size:14px}
