@@ -6,7 +6,7 @@
 <title>ローマジモンスター2</title>
 <script id="rm2-public-image-source">
 function rm2IsImageSource(value){
- return typeof value==='string'&&(value.startsWith('data:image/')||/^\.\/(?:assets\/)?[a-zA-Z0-9_.-]+\.(?:png|jpe?g|webp|gif|svg)$/.test(value));
+ return typeof value==='string'&&(value.startsWith('data:image/')||/^\.\/(?:assets\/|new_chapter\/(?:[a-zA-Z0-9_-]+\/)*)?[a-zA-Z0-9_.-]+\.(?:png|jpe?g|webp|gif|svg)$/.test(value));
 }
 </script>
 <style>
@@ -12703,10 +12703,10 @@ function playText(stage,lines,done,after=false,companion='ice'){
  const slide={textOnly:true,companion,after,image:bgFor(stage),heading:STAGE[stage]?.title||'おもいで',transition:'fade',lines:(lines||[]).map(([who,text])=>({who,text}))};
  playSlides([slide],done,stage,stage);
 }
-function playImages(key,done){
+function playImages(key,done,stage=GameState.currentStage){
  const ev=window.RM2_EVENT_DATA?.events?.[key];
  if(!ev){console.error('Missing event',key);done?.();return;}
- playSlides(ev.slides.map(sl=>({...sl,image:PREFIX+sl.image})),done,ev.title,GameState.currentStage);
+ playSlides(ev.slides.map(sl=>({...sl,image:PREFIX+sl.image})),done,ev.title,stage);
 }
 function playSlides(slides,done,title,stage){
  if(!slides.length){done?.();return;}
@@ -12725,6 +12725,8 @@ function renderSlide(){
  root.classList.toggle('rm2nc-glow',sl.transition==='glow');
  $id('rm2nc-event-skip').hidden=false;
  EventScene.setBackground('grass');
+ // Replays use their own scene layout while preserving the live play stage.
+ root.dataset.rm2Stage=String(scene.stage||'');
  if(sl.textOnly){
   art.hidden=true;
   const world=$id('eventWorld');world.style.backgroundImage=`url("${sl.image}")`;
@@ -12782,7 +12784,7 @@ function extendOriginalMemories(){
     button.innerHTML=`<span class="rm2MemoryIcon">📖</span><span class="rm2MemoryLabel">${stage}　${escapeHtml(label)}</span><span class="rm2MemoryKind">${kind}</span><span class="rm2MemoryArrow">▶</span>`;
     button.onclick=()=>{
      const done=()=>Screens.show('rm2Memories');
-     if(eventKey)playImages(eventKey,done);else playText(stage,lines,done,part==='after');
+     if(eventKey)playImages(eventKey,done,stage);else playText(stage,lines,done,part==='after');
     };
     group.appendChild(button);
    }
