@@ -12900,30 +12900,9 @@ function registerBaseIntegration(){
  const origWin=Battle.win.bind(Battle);
  Battle.win=function(){
   if(!isNew())return origWin();
-  Battle.cancelPendingNext();BattleTimer.stop();GameState.battle.questionLocked=true;
-  const stage=GameState.currentStage,token=Battle.sessionToken,first=!(GameState.progress.clearedStages||[]).includes(stage);
-  if(stage==='12-7'&&!currentSpecial.unlocked)return;
-  $id('battleInfo').textContent='🎉 しょうり！';
-  function clearAndResults(){
-   if(GameState.currentStage!==stage||Battle.sessionToken!==token)return;
-   if(first){
-    if(stage==='9-1')saveItem('memory');
-    if(stage==='10-3'&&!GameState.progress.rm2NewChapter?.sacredGiven){GameState.progress.evolutionItems.ice=(GameState.progress.evolutionItems.ice||0)+1;pData().sacredGiven=true;saveItem('sacred');}
-    if(stage==='11-3'&&!GameState.progress.rm2NewChapter?.ancientGiven){GameState.progress.thirdEvolutionItems.ice=(GameState.progress.thirdEvolutionItems.ice||0)+1;pData().ancientGiven=true;saveItem('ancient');}
-    if(stage==='12-7'){saveItem('bond');pData().items.memory=false;pData().wonKizuna=true;Save.write();}
-   }
-   // The shared win/result pipeline owns EXP, stars, saving and its cancellable delay.
-   origWin();
-  }
-  if(!first){clearAndResults();return;}
+  if(GameState.currentStage==='12-7'&&!currentSpecial.unlocked)return;
   $id('typingInput')?.blur();
-  Battle.scheduleNext(950,()=>{
-   if(stage==='11-3'){playImages('map11_3',()=>{setSeen('11-3:after');clearAndResults();});return;}
-   if(stage==='12-7'){playImages('map12_7_end',()=>{setSeen('12-7:after');clearAndResults();});return;}
-   const lines=AFTER[stage]||[];
-   if(lines.length){playText(stage,lines,()=>{setSeen(stage+':after');clearAndResults();},true);return;}
-   clearAndResults();
-  });
+  origWin();
  };
  const origStageReturn=StageReturn.show.bind(StageReturn);
  StageReturn.show=function(stage){if(isNew(stage||GameState.currentStage)){openStages(Number((stage||GameState.currentStage).split('-')[0]));return;}return origStageReturn(stage);};
@@ -13000,7 +12979,29 @@ function createScreens(){
  $id('rm2nc-stages-back').onclick=openMaps;
  $id('rm2nc-kizuna-typed').addEventListener('input',specialInput);
  $id('preBattleBack').addEventListener('click',e=>{if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();openStages(Number(GameState.currentStage.split('-')[0]));},true);
- $id('resultNext').addEventListener('click',e=>{if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();openStages(Number(GameState.currentStage.split('-')[0]));},true);
+ $id('resultNext').addEventListener('click',e=>{
+  if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();
+  if(LevelMilestone.runIfPending())return;
+  const stage=GameState.currentStage,first=!hasSeen(stage+':after');
+  function finish(){
+   if(GameState.currentStage!==stage)return;
+   if(first){
+    if(stage==='9-1')saveItem('memory');
+    if(stage==='10-3'&&!GameState.progress.rm2NewChapter?.sacredGiven){GameState.progress.evolutionItems.ice=(GameState.progress.evolutionItems.ice||0)+1;pData().sacredGiven=true;saveItem('sacred');}
+    if(stage==='11-3'&&!GameState.progress.rm2NewChapter?.ancientGiven){GameState.progress.thirdEvolutionItems.ice=(GameState.progress.thirdEvolutionItems.ice||0)+1;pData().ancientGiven=true;saveItem('ancient');}
+    if(stage==='12-7'){saveItem('bond');pData().items.memory=false;pData().wonKizuna=true;Save.write();}
+   }
+
+   setSeen(stage+':after');
+   openStages(Number(stage.split('-')[0]));
+  }
+  if(!first){finish();return;}
+  if(stage==='11-3'){playImages('map11_3',finish);return;}
+  if(stage==='12-7'){playImages('map12_7_end',finish);return;}
+  const lines=AFTER[stage]||[];
+  if(lines.length){playText(stage,lines,finish,true);return;}
+  finish();
+ },true);
  const originalShow=Screens.show.bind(Screens);
  Screens.show=function(screen){
   if(screen!=='rm2nc-kizuna'){
