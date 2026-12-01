@@ -1,4 +1,4 @@
-/* MAP9–12: 各30問（短10・普通15・長5） */
+/* MAP9–12: 各30問（短5・普通15・長10） */
 window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
   "9": [
     [
@@ -20,26 +20,6 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "やまみち",
       "YAMAMITI"
-    ],
-    [
-      "ふぶき",
-      "HUBUKI"
-    ],
-    [
-      "あしあと",
-      "ASIATO"
-    ],
-    [
-      "どうくつ",
-      "DOUKUTU"
-    ],
-    [
-      "けっしょう",
-      "KESSYOU"
-    ],
-    [
-      "とびら",
-      "TOBIRA"
     ],
     [
       "ゆきが ふる",
@@ -120,6 +100,26 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "しろくまの きおくを さがす",
       "SIROKUMANOKIOKUWOSAGASU"
+    ],
+    [
+      "ゆきの やまを のぼる",
+      "YUKINOYAMAWONOBORU"
+    ],
+    [
+      "こおりの けっしょうを ひろう",
+      "KOORINOKESSYOUWOHIROU"
+    ],
+    [
+      "しろくまと いっしょに あるく",
+      "SIROKUMATOISSYONIARUKU"
+    ],
+    [
+      "ふぶきの なかで みちを さがす",
+      "HUBUKINONAKADEMITIWOSAGASU"
+    ],
+    [
+      "やまの おくに どうくつが ある",
+      "YAMANOOKUNIDOUKUTUGAARU"
     ]
   ],
   "10": [
@@ -142,26 +142,6 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "しんでん",
       "SINNDENN"
-    ],
-    [
-      "はやぶさ",
-      "HAYABUSA"
-    ],
-    [
-      "せきぞう",
-      "SEKIZOU"
-    ],
-    [
-      "かべが",
-      "KABEGA"
-    ],
-    [
-      "おうかん",
-      "OUKANN"
-    ],
-    [
-      "ふういん",
-      "HUUINN"
     ],
     [
       "そらを とぶ",
@@ -242,6 +222,26 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "しんでんの とびらが ひらく",
       "SINNDENNNOTOBIRAGAHIRAKU"
+    ],
+    [
+      "ひかりに てらされた しんでん",
+      "HIKARINITERASARETASINNDENN"
+    ],
+    [
+      "おおきな せきぞうが うごきだす",
+      "OOKINASEKIZOUGAUGOKIDASU"
+    ],
+    [
+      "きんいろの つばさを ひろげる",
+      "KINNIRONOTUBASAWOHIROGERU"
+    ],
+    [
+      "かべの えから ひみつを さぐる",
+      "KABENOEKARAHIMITUWOSAGURU"
+    ],
+    [
+      "ふしぎな ひかりが ゆかを てらす",
+      "HUSIGINAHIKARIGAYUKAWOTERASU"
     ]
   ],
   "11": [
@@ -264,26 +264,6 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "でんき",
       "DENNKI"
-    ],
-    [
-      "てつ",
-      "TETU"
-    ],
-    [
-      "きろく",
-      "KIROKU"
-    ],
-    [
-      "そうち",
-      "SOUTI"
-    ],
-    [
-      "とう",
-      "TOU"
-    ],
-    [
-      "ひみつ",
-      "HIMITU"
     ],
     [
       "きかいが うごく",
@@ -364,6 +344,26 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "おおきな とうへ むかう",
       "OOKINATOUHEMUKAU"
+    ],
+    [
+      "ふるい きかいが うごきだす",
+      "HURUIKIKAIGAUGOKIDASU"
+    ],
+    [
+      "はぐるまが ゆっくりと まわる",
+      "HAGURUMAGAYUKKURITOMAWARU"
+    ],
+    [
+      "でんきの ちからで とびらが ひらく",
+      "DENNKINOTIKARADETOBIRAGAHIRAKU"
+    ],
+    [
+      "きろくを よんで なぞを ときあかす",
+      "KIROKUWOYONNDENAZOWOTOKIAKASU"
+    ],
+    [
+      "しろくまの きおくが よみがえる",
+      "SIROKUMANOKIOKUGAYOMIGAERU"
     ]
   ],
   "12": [
@@ -386,26 +386,6 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "おおかみ",
       "OOKAMI"
-    ],
-    [
-      "へび",
-      "HEBI"
-    ],
-    [
-      "おう",
-      "OU"
-    ],
-    [
-      "きずな",
-      "KIZUNA"
-    ],
-    [
-      "ゆうき",
-      "YUUKI"
-    ],
-    [
-      "やくそく",
-      "YAKUSOKU"
     ],
     [
       "おうを たすける",
@@ -486,6 +466,26 @@ window.RM2_NEW_CHAPTER_APPROVED_QUESTIONS = {
     [
       "あおい そらが ひろがる",
       "AOISORAGAHIROGARU"
+    ],
+    [
+      "なかまと ちからを あわせて たたかう",
+      "NAKAMATOTIKARAWOAWASETETATAKAU"
+    ],
+    [
+      "こおりの くさりを いっきに こわす",
+      "KOORINOKUSARIWOIKKINIKOWASU"
+    ],
+    [
+      "たいせつな ともだちとの やくそく",
+      "TAISETUNATOMODATITONOYAKUSOKU"
+    ],
+    [
+      "ゆうきを だして おうに ちかづく",
+      "YUUKIWODASITEOUNITIKADUKU"
+    ],
+    [
+      "きずなの ちからで せかいを すくう",
+      "KIZUNANOTIKARADESEKAIWOSUKUU"
     ]
   ]
 };
