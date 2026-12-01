@@ -79,3 +79,12 @@
 #rm2nc-kizuna.rm2nc-compact-input .rm2nc-big{font-size:28px}
 #rm2nc-kizuna.rm2nc-compact-input input{min-height:48px;font-size:21px;padding:7px}
 #rm2nc-kizuna.rm2nc-compact-input #rm2nc-kizuna-status{margin-top:5px;font-size:14px}
+/* Match the original chapter's large story bosses; keep normal enemies unchanged. */
+#eventScene.rm2nc-story:is([data-rm2-stage="9-3"],[data-rm2-stage="10-3"],[data-rm2-stage="11-3"],[data-rm2-stage="12-4"],[data-rm2-stage="12-5"],[data-rm2-stage="12-6"],[data-rm2-stage="12-7"]) #eventEnemy {
+ left:24%!important;right:auto!important;width:min(430px,43vw,55vh)!important;margin-left:0!important;translate:-50% 0;bottom:33.8%!important;overflow:visible!important;
+}
+#eventScene.rm2nc-story:is([data-rm2-stage="9-3"],[data-rm2-stage="10-3"],[data-rm2-stage="11-3"],[data-rm2-stage="12-4"],[data-rm2-stage="12-5"],[data-rm2-stage="12-6"],[data-rm2-stage="12-7"]) #eventEnemySprite.rm2Image {
+ width:min(400px,40vw,52vh)!important;height:min(400px,40vw,52vh)!important;
+}
+#eventScene.rm2nc-story:is([data-rm2-stage="12-6"],[data-rm2-stage="12-7"]) #eventEnemy {width:min(520px,48vw,62vh)!important;bottom:30.5%!important;}
+#eventScene.rm2nc-story:is([data-rm2-stage="12-6"],[data-rm2-stage="12-7"]) #eventEnemySprite.rm2Image {width:min(500px,46vw,60vh)!important;height:min(500px,46vw,60vh)!important;}
