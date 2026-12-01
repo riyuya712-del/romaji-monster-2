@@ -100,6 +100,39 @@ function setSeen(key){pData().seen[key]=true;Save.write();}
 function saveItem(key){const p=pData();p.items[key]=true;Save.write();}
 function hasItem(key){return !!pData().items[key];}
 function saveSafely(){Save.write();}
+const REWARD_STAGES=['9-1','10-3','11-3','12-7'];
+// Save earned rewards with the clear, independently of the following dialogue.
+// The existing receipt flags also protect consumed items and legacy saves.
+function claimStageRewards(stage){
+ if(!REWARD_STAGES.includes(stage))return false;
+ const progress=GameState.progress,p=pData();let changed=false;
+ const mark=(object,key,value)=>{if(object[key]!==value){object[key]=value;changed=true;}};
+ if(stage==='9-1'&&!p.items.bond&&!p.wonKizuna)mark(p.items,'memory',true);
+ const reward=stage==='10-3'?{flag:'sacredGiven',item:'sacred',bucket:'evolutionItems',form:2}
+  :stage==='11-3'?{flag:'ancientGiven',item:'ancient',bucket:'thirdEvolutionItems',form:3}:null;
+ if(reward){
+  if(!p[reward.flag]){
+   const stock=progress[reward.bucket]||{};
+   const received=p.items[reward.item]||p.seen[stage+':after']
+    ||(Number(progress.evolutionStage?.ice)||1)>=reward.form||(Number(stock.ice)||0)>0;
+   if(!received){
+    progress[reward.bucket] ||= {};
+    progress[reward.bucket].ice=(Number(stock.ice)||0)+1;changed=true;
+   }
+   mark(p,reward.flag,true);
+  }
+  mark(p.items,reward.item,true);
+ }
+ if(stage==='12-7'){
+  mark(p.items,'bond',true);mark(p.items,'memory',false);mark(p,'wonKizuna',true);
+ }
+ return changed;
+}
+function recoverClearedRewards(){
+ const cleared=GameState.progress?.clearedStages||[];let changed=false;
+ for(const stage of REWARD_STAGES){if(cleared.includes(stage))changed=claimStageRewards(stage)||changed;}
+ return changed;
+}
 function bgFor(id){return STAGE[id]?.bg||MAPS[9].bg;}
 function imageFor(id){return STAGE[id]?.image||'';}
 function updateKeyboardLayout(){
@@ -289,6 +322,12 @@ let currentSpecial={stage:'',triggered:false};
 const native={};
 function registerBaseIntegration(){
  approvedQuestionsLoaded=injectQuestions();
+ const originalApply=Save.apply.bind(Save);
+ Save.apply=function(saved){
+  const applied=originalApply(saved);
+  if(applied&&recoverClearedRewards())Save.write();
+  return applied;
+ };
  const originalEnemyCount=Object.keys(MONSTER_DB).length;
  const originalCompanionCount=COMPANION_DEX_V208.length*3;
  // Companion added to the shared party and native monster / evolution / dex screens.
@@ -341,6 +380,7 @@ function registerBaseIntegration(){
   const p=GameState.progress;p.clearedStages ||= [];p.unlockedStages ||= [];
   if(!p.clearedStages.includes(id))p.clearedStages.push(id);
   const next=ORDER[ORDER.indexOf(id)+1];if(next&&!p.unlockedStages.includes(next))p.unlockedStages.push(next);
+  claimStageRewards(id);
   MonsterDex.discoverByStage(id);Save.write();
  };
  const origEnemyId=MonsterDex.enemyId.bind(MonsterDex);
@@ -526,13 +566,7 @@ function createScreens(){
   const stage=GameState.currentStage,first=!hasSeen(stage+':after');
   function finish(){
    if(GameState.currentStage!==stage)return;
-   if(first){
-    if(stage==='9-1')saveItem('memory');
-    if(stage==='10-3'&&!GameState.progress.rm2NewChapter?.sacredGiven){GameState.progress.evolutionItems.ice=(GameState.progress.evolutionItems.ice||0)+1;pData().sacredGiven=true;saveItem('sacred');}
-    if(stage==='11-3'&&!GameState.progress.rm2NewChapter?.ancientGiven){GameState.progress.thirdEvolutionItems.ice=(GameState.progress.thirdEvolutionItems.ice||0)+1;pData().ancientGiven=true;saveItem('ancient');}
-    if(stage==='12-7'){saveItem('bond');pData().items.memory=false;pData().wonKizuna=true;Save.write();}
-   }
-
+   claimStageRewards(stage);
    setSeen(stage+':after');
    openStages(Number(stage.split('-')[0]));
   }
@@ -567,4 +601,5 @@ function createScreens(){
 try{registerBaseIntegration();createScreens();window.RM2NewChapter={openMaps,openStages,replayMenu,updateKeyboardLayout,stageDefs:STAGE,approvedQuestionsLoaded,previewMode:QA_PREVIEW};}
 catch(e){console.error('[RM2 New Chapter] integration error',e);}
 })();
+
 
