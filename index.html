@@ -13028,9 +13028,26 @@ function createScreens(){
   if(!isNew())return;e.preventDefault();e.stopImmediatePropagation();
   if(LevelMilestone.runIfPending())return;
   const stage=GameState.currentStage,first=!hasSeen(stage+':after');
-  function finish(){
+  async function finish(){
    if(GameState.currentStage!==stage)return;
    claimStageRewards(stage);
+   const reward={
+    '9-1':['memory','きおくの けっしょう'],
+    '10-3':['sacred','だい2けいたいへの しんかアイテム'],
+    '11-3':['ancient','だい3けいたいへの しんかアイテム'],
+    '12-7':['bond','きずなの けっしょう']
+   }[stage];
+   if(first&&reward){
+    EventScene.reset();Screens.show('eventScene');
+    EventScene.setBackground('grass');
+    $id('eventWorld').style.backgroundImage='url("'+bgFor(stage)+'")';
+    EventScene.showHero();
+    rm2Image($id('eventPartnerSprite'),iceImages[Math.max(0,Evolution.stage('ice')-1)],'シロクマ','event');
+    document.querySelector('#eventPartner .eventLabel').textContent='シロクマ';
+    $id('eventPartner').classList.add('show');
+    await EventScene.showRewardPopup('✨ アイテムを てにいれた！',ITEM[reward[0]],reward[1]);
+   }
+   if(GameState.currentStage!==stage)return;
    setSeen(stage+':after');
    openStages(Number(stage.split('-')[0]));
   }
