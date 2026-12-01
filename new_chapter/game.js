@@ -193,7 +193,7 @@ function enterStage(stage){
 // Reuse the original EventScene, dialogue controls and memory list.
 let scene=null,eventTransitionToken=0;
 function playText(stage,lines,done,after=false,companion='ice'){
- const slide={textOnly:true,companion,image:bgFor(stage),heading:STAGE[stage]?.title||'おもいで',transition:'fade',lines:(lines||[]).map(([who,text])=>({who,text}))};
+ const slide={textOnly:true,companion,after,image:bgFor(stage),heading:STAGE[stage]?.title||'おもいで',transition:'fade',lines:(lines||[]).map(([who,text])=>({who,text}))};
  playSlides([slide],done,stage,stage);
 }
 function playImages(key,done){
@@ -226,6 +226,14 @@ function renderSlide(){
   else{
    rm2Image($id('eventPartnerSprite'),iceImages[Math.max(0,Evolution.stage('ice')-1)],'こおりの シロクマ','event');
    document.querySelector('#eventPartner .eventLabel').textContent='シロクマ';$id('eventPartner').classList.add('show');
+  }
+  const def=STAGE[scene.stage];
+  if(def && sl.companion!=='starter' && (!sl.after || ['10-2','10-3','12-1','12-2','12-4','12-5','12-6'].includes(scene.stage))){
+   const sprite=$id('eventEnemySprite'),actor=$id('eventEnemy');
+   sprite.classList.remove('rm2TintControlled','rm2Boss');
+   rm2Image(sprite,def.image,def.enemy,'event');
+   $id('eventEnemyLabel').textContent=def.enemy;actor.classList.add('show');
+   if(!sl.after)actor.animate?.([{opacity:0},{opacity:1}],{duration:450});
   }
  }else{
   art.hidden=false;
@@ -446,10 +454,11 @@ function registerBaseIntegration(){
     if(stage==='12-7'){saveItem('bond');pData().items.memory=false;pData().wonKizuna=true;Save.write();}
    }
    // The shared win/result pipeline owns EXP, stars, saving and its cancellable delay.
-   Screens.show('battle');origWin();
+   origWin();
   }
   if(!first){clearAndResults();return;}
-  Battle.scheduleNext(550,()=>{
+  $id('typingInput')?.blur();
+  Battle.scheduleNext(950,()=>{
    if(stage==='11-3'){playImages('map11_3',()=>{setSeen('11-3:after');clearAndResults();});return;}
    if(stage==='12-7'){playImages('map12_7_end',()=>{setSeen('12-7:after');clearAndResults();});return;}
    const lines=AFTER[stage]||[];
