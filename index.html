@@ -1129,8 +1129,12 @@ TRAINING  Training
    <div style="text-align:left;min-width:0"><button id="homeName" type="button" aria-label="なまえを変える" style="font-size:28px;font-weight:1000;border:0;background:transparent;padding:0;cursor:pointer;text-align:left;color:inherit">-</button><div id="homeLevel" style="font-size:21px;font-weight:900;margin-top:6px">Lv.1</div><div id="homeExp" style="font-size:16px;font-weight:800;margin-top:4px">次のレベルまで - EXP</div></div>
    <div id="homeStars" style="font-size:22px;font-weight:1000;align-self:start;margin-top:10px;white-space:nowrap">★ 0</div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px"><button id="homeAdventure" class="bigBtn" style="min-height:86px">🗺️ 冒険</button><button id="homeTraining" class="bigBtn" style="min-height:86px">🏋️ 特訓</button></div>
-  <button id="homeMonsters" class="bigBtn" style="width:100%;min-height:78px;margin-top:16px;background:#fff;box-shadow:0 5px 0 #cfd7dc">🐲 モンスター</button>
+  <div id="homeMenuGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px">
+   <button id="homeAdventure" class="bigBtn" style="min-height:86px">🗺️ 冒険</button>
+   <button id="homeTraining" class="bigBtn" style="min-height:86px">🏋️ 特訓</button>
+   <button id="homeMonsters" class="bigBtn" style="min-height:86px;background:#fff;box-shadow:0 5px 0 #cfd7dc">🐲 モンスター</button>
+   <button id="homeBossRush" class="bigBtn" style="min-height:86px">🏆 BOSSラッシュ</button>
+  </div>
  </div>
 </section>
 <section id="homeCharacterSelect" class="screen center"><div class="card" style="width:min(760px,94vw)"><button id="homeCharacterBack" class="stop" type="button">←</button><h2 style="text-align:center">ホームに表示するキャラ</h2><p style="text-align:center;font-weight:800">主人公や、出会ったモンスターから選べます。</p><div id="homeCharacterList" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px"></div></div></section>
@@ -4572,6 +4576,7 @@ const Battle={
   allyDamageEl.style.opacity="1";
   clearTimeout(this.allyDamageTimer);
   this.allyDamageTimer=setTimeout(()=>{allyDamageEl.style.opacity="0";},700);this.renderHP();
+  if(b.allyHP<=0 && window.RM2BossRush?.isBattle()){window.RM2BossRush.faint();return;}
   if(b.allyHP<=0){this.cancelPendingNext();BattleTimer.stop();alert("もういちど ちょうせんしよう！");StageReturn.show(GameState.currentStage);return;}
   this.scheduleNext(300);
  },
@@ -13096,3 +13101,6 @@ catch(e){console.error('[RM2 New Chapter] integration error',e);}
 })();
 
 </script>
+
+<link rel="stylesheet" href="./boss_rush/styles.css?v=20261202">
+<script id="rm2-boss-rush-module" src="./boss_rush/game.js?v=20261202"></script>
