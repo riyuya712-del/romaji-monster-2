@@ -35,6 +35,8 @@
 .rm2RushNewBest{color:#a76409;animation:rm2RushBest .75s ease-in-out 3 alternate}
 @keyframes rm2RushBest{from{transform:scale(.97)}to{transform:scale(1.04)}}
 #bossRushHud[hidden],#bossRushPartyHud[hidden]{display:none!important}
+.rm2RushLoadRetry{align-self:center;border:2px solid #e5c373;border-radius:12px;background:#fff1bb;color:#493b31;padding:7px 16px;font-size:15px;font-weight:900;flex:0 0 auto}
+.rm2RushLoadRetry[hidden]{display:none!important}
 #battle.rm2BossRush{height:var(--rm2rush-height,100dvh)!important;min-height:var(--rm2rush-height,100dvh)!important;max-height:var(--rm2rush-height,100dvh)!important;padding:14px 18px!important;overflow:hidden}
 #battle.rm2BossRush #bossRushHud{display:block;text-align:center;font-size:17px;font-weight:950;line-height:1.6;border-radius:12px;background:#fff9e8eb;margin:3px auto 0;padding:3px 18px;font-variant-numeric:tabular-nums}
 #battle.rm2BossRush #bossRushPartyHud{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:6px 0 2px;flex:0 0 auto}

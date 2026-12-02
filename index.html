@@ -5341,12 +5341,13 @@ window.addEventListener("DOMContentLoaded",()=>{
 
 <style>
 /* v31: キーボード表示中の「問題＋入力中の文字」を見やすい位置へ */
-#battle.keyboard-open #battleQuestionDock{
+#battle.keyboard-open #battleQuestionDock > .problem{
   position:fixed !important;
   left:50% !important;
   transform:translateX(-50%) !important;
   z-index:9999 !important;
   width:min(94vw,700px) !important;
+  bottom:var(--rm2-keyboard-bottom,42px) !important;
   text-align:center !important;
   pointer-events:none !important;
 }
@@ -5358,33 +5359,34 @@ window.addEventListener("DOMContentLoaded",()=>{
 (function(){
  function findQuestionNode(){
    const b=document.getElementById("battle");
-   if(!b)return null;
-   const input=b.querySelector('input');
-   if(!input)return null;
-
-   // Prefer the smallest nearby container that contains both the kana/problem
-   // and the typing input, without swallowing the whole battle field.
-   let n=input.parentElement;
-   while(n && n!==b){
-     const txt=(n.innerText||"").trim();
-     if(txt.length>0 && n.querySelector('input')) return n;
-     n=n.parentElement;
-   }
-   return input.parentElement;
+   return b?.querySelector('.problem')||null;
+ }
+ function restoreQuestionDock(){
+   const dock=document.getElementById('battleQuestionDock');if(!dock)return;
+   const q=dock.firstElementChild;
+   // Restore the original grid position, including recovery from an old dock
+   // that accidentally wrapped the entire battle screen.
+   if(q){dock.replaceWith(q);delete q.dataset.v31Moved;}else dock.remove();
  }
 
  function updateKeyboardLayout(){
    const b=document.getElementById("battle");
    if(!b || !window.visualViewport)return;
+   // The new chapter and KIZUNA already have viewport-aware layouts. Refresh
+   // them on keyboard changes rather than moving their battle container.
+   window.RM2NewChapter?.updateKeyboardLayout();
    const vv=window.visualViewport;
    const keyboardOpen=(window.innerHeight-vv.height)>120;
 
-   b.classList.toggle("keyboard-open",keyboardOpen);
+   const active=b.classList.contains('active');
+   b.classList.toggle("keyboard-open",keyboardOpen&&active);
+   const managed=b.classList.contains('rm2BossRush') || !!window.RM2NewChapter?.stageDefs?.[GameState.currentStage];
+   if(!active||managed||!keyboardOpen){restoreQuestionDock();return;}
    let dock=document.getElementById("battleQuestionDock");
 
    if(keyboardOpen){
      const q=findQuestionNode();
-     if(q && !dock){
+     if(q && q!==b && !dock){
        dock=document.createElement("div");
        dock.id="battleQuestionDock";
        q.parentNode.insertBefore(dock,q);
@@ -5392,18 +5394,11 @@ window.addEventListener("DOMContentLoaded",()=>{
        q.dataset.v31Moved="1";
      }
      if(dock){
-       const bottomGap=Math.max(8,window.innerHeight-(vv.offsetTop+vv.height)+8);
-       dock.style.bottom=bottomGap+"px";
+       const bottomGap=Math.max(8,window.innerHeight-(vv.offsetTop+vv.height)+42);
+       dock.style.setProperty('--rm2-keyboard-bottom',bottomGap+'px');
      }
    }else if(dock){
-     const q=dock.firstElementChild;
-     if(q && q.dataset.v31Moved==="1"){
-       // Returning from the keyboard only needs to preserve functionality;
-       // place it back at the end of the battle container.
-       b.appendChild(q);
-       delete q.dataset.v31Moved;
-     }
-     dock.remove();
+     restoreQuestionDock();
    }
  }
  if(window.visualViewport){
@@ -5441,33 +5436,12 @@ window.addEventListener("DOMContentLoaded",()=>{
 }
 
 @media (max-width:800px) and (max-height:650px){
-  #battle.keyboard-open #battleQuestionDock{
-    bottom:28px !important;
-  }
-  #battle.keyboard-open #battleQuestionDock > *{
-    transform:translateY(-42px) !important;
+  #battle.keyboard-open #battleQuestionDock > .problem{
+    transform:translateX(-50%) !important;
   }
 }
 </style>
 <script>
-/* v32: キーボード表示時は、問題と入力中文字を少し上に固定 */
-(function(){
-  function liftV32(){
-    const b=document.getElementById("battle");
-    const dock=document.getElementById("battleQuestionDock");
-    if(!b || !dock) return;
-    if(b.classList.contains("keyboard-open")){
-      dock.style.marginBottom="42px";
-    }else{
-      dock.style.marginBottom="";
-    }
-  }
-  if(window.visualViewport){
-    visualViewport.addEventListener("resize",()=>setTimeout(liftV32,80));
-  }
-  document.addEventListener("focusin",()=>setTimeout(liftV32,100));
-})();
-
 {
  const b=document.getElementById("returnTitleBtn");
  if(b)b.addEventListener("click",()=>{
@@ -13102,5 +13076,5 @@ catch(e){console.error('[RM2 New Chapter] integration error',e);}
 
 </script>
 
-<link rel="stylesheet" href="./boss_rush/styles.css?v=20261202-omnis1">
-<script id="rm2-boss-rush-module" src="./boss_rush/game.js?v=20261202-omnis1"></script>
+<link rel="stylesheet" href="./boss_rush/styles.css?v=20261202-audit1">
+<script id="rm2-boss-rush-module" src="./boss_rush/game.js?v=20261202-audit1"></script>

@@ -108,6 +108,10 @@
  result.append(retry,menuButton);
  const hud=document.createElement('div');hud.id='bossRushHud';hud.hidden=true;hud.setAttribute('aria-label','BOSSラッシュの進みぐあい');$('battleInfo').insertAdjacentElement('beforebegin',hud);
  const partyHud=document.createElement('div');partyHud.id='bossRushPartyHud';partyHud.hidden=true;$('typingInput').insertAdjacentElement('beforebegin',partyHud);
+ const loadRetry=button('もういちど よみこむ',()=>{
+  if(isBattle()&&run.phase==='handoff'&&run.handoff?.failed)loadHandoff(run.handoff.member,run);
+ },'rm2RushLoadRetry');loadRetry.id='bossRushLoadRetry';loadRetry.hidden=true;
+ loadRetry.addEventListener('pointerdown',event=>event.stopPropagation());$('battleInfo').insertAdjacentElement('afterend',loadRetry);
  const technique=document.createElement('div');technique.id='bossRushTechnique';technique.hidden=true;technique.setAttribute('role','status');hud.insertAdjacentElement('afterend',technique);
  const skillFx=document.createElement('div');skillFx.id='bossRushSkillFx';skillFx.setAttribute('aria-hidden','true');$('battle').append(skillFx);
  const victory=section('bossRushVictory',OMNIS.name);victory.querySelector('.rm2RushBack').remove();
@@ -314,18 +318,46 @@
   if(!next){$('battleInfo').textContent='なかま全員のHPが0に なった…';Battle.scheduleNext(650,()=>finish('defeat'));return;}
   $('battleInfo').textContent=`${name(run.selected)}のHPが0に… ${name(next.id)}が たたかう！`;
   const current=run;
-  Battle.scheduleNext(650,()=>{
-   if(run!==current)return;
-   run.selected=next.id;GameState.selectedCompanion=next.id;GameState.battle.allyHP=next.hp;GameState.battle.maxAllyHP=next.maxHP;
-   rm2Image($('allyIcon'),rm2CompanionImage(next.id,Evolution.stage(next.id)),name(next.id),'ally');
-   run.phase='battle';Battle.renderHP();Battle.next();
-  });
+  Battle.scheduleNext(650,()=>loadHandoff(next,current));
+ }
+ async function loadHandoff(member,current){
+  if(run!==current||run.phase!=='handoff')return;
+  const attempts=(run.handoff?.member===member?run.handoff.attempts:0)+1;
+  run.handoff?.cancel?.();
+  const pending={member,attempts,ready:false,failed:false,cancel:null};run.handoff=pending;
+  loadRetry.hidden=true;run.selected=member.id;GameState.selectedCompanion=member.id;
+  GameState.battle.allyHP=member.hp;GameState.battle.maxAllyHP=member.maxHP;
+  let source=rm2CompanionImage(member.id,Evolution.stage(member.id));
+  if(attempts>1&&!source.startsWith('data:')){const fresh=new URL(source,location.href);fresh.searchParams.set('rm2retry',`${current.id}-${attempts}`);source=fresh.href;}
+  rm2Image($('allyIcon'),source,name(member.id),'ally');
+  Battle.renderHP();$('battleInfo').textContent=`${name(member.id)}を よみこみ中…`;
+  try{
+   const image=$('allyIcon').querySelector('img');
+   await new Promise((resolve,reject)=>{
+    let settled=false;
+    const finish=error=>{if(settled)return;settled=true;clearTimeout(timer);pending.cancel=null;error?reject(error):resolve();};
+    const timer=setTimeout(()=>finish(new Error('image timeout')),15000);
+    pending.cancel=()=>finish(new Error('handoff cancelled'));
+    image.decode().then(()=>finish(),finish);
+   });
+  }catch(error){
+   if(run!==current||run.phase!=='handoff'||run.handoff!==pending)return;
+   pending.failed=true;loadRetry.hidden=false;$('battleInfo').textContent='画像を よみこめなかったよ。もういちど よみこむか、中止から もどってね。';return;
+  }
+  if(run!==current||run.phase!=='handoff'||run.handoff!==pending)return;
+  pending.ready=true;resumeHandoff();
+ }
+ function resumeHandoff(){
+  if(!isBattle()||run.phase!=='handoff'||!run.handoff?.ready)return;
+  if(document.hidden){Pause.open();return;}
+  if(GameState.battle.paused||$('pauseMenu').classList.contains('open'))return;
+  run.handoff=null;loadRetry.hidden=true;run.phase='battle';Battle.renderHP();Battle.next();
  }
  function detachBattle(){
   stopClock();clearInterval(hudTimer);hudTimer=null;
   Battle.cancelPendingNext();Battle.sessionToken=(Battle.sessionToken||0)+1;Battle.pendingNextAfterPause=false;Battle.pendingNextAction=null;BattleTimer.stop();GameState.battle.questionLocked=true;
   $('typingInput').blur();$('pauseMenu').classList.remove('open');hud.hidden=true;partyHud.hidden=true;
-  technique.hidden=true;skillFx.classList.remove('show');$('pauseBtn').disabled=false;
+  technique.hidden=true;loadRetry.hidden=true;run?.handoff?.cancel?.();skillFx.classList.remove('show');$('pauseBtn').disabled=false;
   $('battle').classList.remove('rm2BossRush','rm2RushCompact','rm2RushOmnis','rm2RushTrial');$('battle').style.removeProperty('--rm2rush-height');delete $('battle').dataset.omnisPhase;
   if(run?.omnis){clearTimeout(run.omnis.skillTimer);$('allyIcon').classList.remove('rm2-fx-attack');$('enemyIcon').classList.remove('rm2-fx-hit');}
   if(run){
@@ -402,7 +434,13 @@
  const originalOpenPause=Pause.open.bind(Pause);
  Pause.open=function(){const result=originalOpenPause();if(isBattle()&&$('pauseMenu').classList.contains('open'))stopClock();return result;};
  const originalClosePause=Pause.close.bind(Pause);
- Pause.close=function(){const result=originalClosePause();if(isBattle()&&!$('pauseMenu').classList.contains('open'))startClock();return result;};
+ Pause.close=function(){
+  if(isBattle()&&run.phase==='handoff'&&run.handoff){
+   if(!$('pauseMenu').classList.contains('open'))return;
+   $('pauseMenu').classList.remove('open');GameState.battle.paused=false;resumeHandoff();return;
+  }
+  const result=originalClosePause();if(isBattle()&&!$('pauseMenu').classList.contains('open'))startClock();return result;
+ };
  const originalLeave=Pause.leave.bind(Pause);
  Pause.leave=function(){if(isBattle()){finish('quit');return;}return originalLeave();};
  const originalSave=Save.write.bind(Save);
