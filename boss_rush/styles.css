@@ -1,8 +1,8 @@
 /* Scoped to the new course screens and active rush battles. Original art stays intact. */
 #homeMenuGrid .bigBtn{min-width:0;padding:14px 10px;font-size:clamp(17px,2.5vw,22px)}
 #homeBossRush{background:#ffe19a;box-shadow:0 5px 0 #b58942}
-.rm2RushScreen{background:linear-gradient(#dff1ff55,#eef6ff88),url('./assets/arena.png') center/cover;overflow-y:auto;max-height:100dvh}
-.rm2RushCard{width:min(950px,96vw);padding:20px 26px;background:#ffffffed}
+.rm2RushScreen{background:linear-gradient(#dff1ff55,#eef6ff88),url('./assets/arena.png') center/cover;overflow-y:auto;max-height:100dvh;justify-content:flex-start}
+.rm2RushCard{width:min(950px,96vw);padding:20px 26px;background:#ffffffed;flex-shrink:0;margin-top:auto;margin-bottom:auto}
 .rm2RushTop{position:relative;min-height:44px;display:flex;justify-content:center;align-items:center;padding:0 50px}
 .rm2RushTop h2{font-size:clamp(22px,3.2vw,32px);margin:3px 0}
 .rm2RushBack{position:absolute;left:0;top:0;border:0;border-radius:13px;padding:9px 15px;background:#edf3fa;font-weight:900;font-size:20px}
@@ -66,3 +66,44 @@
 #battle.rm2RushCompact .rm2RushPartyStatus{font-size:10px;padding:2px 5px}
 @media(max-width:700px){.rm2RushCard{padding:15px}.rm2RushCourse{padding:12px;min-height:120px}.rm2RushCourse strong{font-size:19px}.rm2RushCourse span{font-size:12px}.rm2RushMember img{height:86px}.rm2RushParty{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}#battle.rm2BossRush .arena{grid-template-columns:minmax(80px,1fr) minmax(170px,1.5fr) minmax(80px,1fr)!important}#battle.rm2BossRush #enemyIcon.rm2Image,#battle.rm2BossRush #allyIcon.rm2Image{width:100px!important;height:110px!important}#battle.rm2BossRush #bossRushHud{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.rm2RushNewBest{animation:none}}
+
+/* Omnis keeps the same approved sprite throughout. Only the arena and
+   independent light layers change at the agreed HP thresholds. */
+.rm2RushUltimateCopy{min-width:0;display:flex;flex-direction:column;gap:6px}
+.rm2RushUltimateCopy strong{font-size:21px}
+.rm2RushUltimateCopy .rm2RushScore{font-size:13px}
+.rm2RushUltimateCleared{border:3px solid #d8b048;background:linear-gradient(135deg,#fff9db,#f9edbd)!important;box-shadow:0 3px 0 #b99337}
+.rm2RushGoldMark{color:#987018;font-size:13px!important;font-weight:1000!important;letter-spacing:.08em}
+#bossRushTechnique[hidden]{display:none!important}
+#battle.rm2RushOmnis{position:relative}
+#battle.rm2RushOmnis #bossRushHud{background:#fff4cde8}
+#bossRushSkillFx{display:none}
+#battle.rm2RushOmnis #bossRushTechnique{position:absolute;top:185px;left:50%;transform:translateX(-50%);z-index:32;max-width:90%;width:max-content;padding:9px 18px;border:2px solid #f3d684;border-radius:15px;background:#17243cec;color:#fff3b4;text-align:center;font-size:19px;font-weight:950;line-height:1.5;pointer-events:none;box-shadow:0 3px 16px #05102a66}
+#battle.rm2RushOmnis #enemyIcon.rm2Image{width:clamp(220px,27vw,290px)!important;height:clamp(220px,27vw,290px)!important;max-width:100%!important}
+#battle.rm2RushOmnis #bossRushSkillFx{display:block;position:absolute;inset:0;z-index:25;pointer-events:none;overflow:hidden;opacity:0}
+#battle.rm2RushOmnis #bossRushSkillFx.show{opacity:1;animation:rm2OmnisFlash 1.1s ease-out both}
+#bossRushSkillFx::before,#bossRushSkillFx::after{content:'';position:absolute;inset:-20%;border-radius:50%;pointer-events:none}
+#bossRushSkillFx[data-kind="entrance"]::before{background:radial-gradient(ellipse,#ffe7a600 15%,#08142bf2 85%);animation:rm2OmnisEntrance 1.1s ease-out both}
+#bossRushSkillFx[data-kind="judgment"]::before,#bossRushSkillFx[data-kind="awaken"]::before{background:repeating-conic-gradient(from 15deg,#ffed9e00 0deg,#ffe9a877 8deg,#ffed9e00 16deg);animation:rm2OmnisRays 1.1s ease-out both}
+#bossRushSkillFx[data-kind="nova"]::before{background:conic-gradient(from 90deg,#ff665544,#7fc8ff55,#7fdd7c44,#f6ea5844,#e0a1ff44,#ff665544);animation:rm2OmnisRays 1.1s ease-out both}
+#bossRushSkillFx[data-kind="space"]::before{inset:8% 15%;border:24px double #bca8ff88;background:radial-gradient(ellipse,#9091fc00 55%,#a3a3ff66 70%,transparent 71%);animation:rm2OmnisSpace 1.1s ease-out both}
+#bossRushSkillFx[data-kind="creation"]::before,#bossRushSkillFx[data-kind="finish"]::before{inset:25% -10%;border-radius:40%;background:linear-gradient(180deg,transparent,#ff797955,#fff5becc,#c7fff2cc,#9a8dff88,transparent);box-shadow:0 0 80px #fff7cf99;animation:rm2OmnisBeam 1.1s ease-out both}
+#bossRushSkillFx[data-kind="omega"]::before{background:radial-gradient(ellipse,#fffdf6aa 0%,#ffe7a577 20%,#a995ff55 50%,transparent 75%);animation:rm2OmnisSpace 1.1s ease-out both}
+#bossRushSkillFx[data-kind="trial"]::before{inset:20%;border:10px double #ffedb888;box-shadow:0 0 50px #fff0b766;animation:rm2OmnisSpace 1.1s ease-out both}
+#battle.rm2RushTrial .problem{border:3px solid #efd27d;background:#fff9e5ed!important}
+#bossRushVictory{background:linear-gradient(#15243d22,#15243d22),url('./assets/divine_arena.png') center/cover}
+#bossRushVictory .rm2RushCard{width:min(740px,94vw);background:#fffaf0ee;border:3px solid #ebd28d}
+#bossRushVictoryArt{display:block;object-fit:contain;width:min(440px,75vw);height:260px;margin:8px auto}
+#bossRushVictoryLine{font-size:26px;font-weight:900;line-height:1.5;margin:12px 0}
+#bossRushVictory .rm2RushTitle{font-size:24px;margin:12px 0 20px}
+#bossRushVictoryNext{min-height:54px;min-width:240px}
+@keyframes rm2OmnisFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes rm2OmnisEntrance{0%{transform:scale(1.7);opacity:1}100%{transform:scale(.8);opacity:0}}
+@keyframes rm2OmnisRays{0%{transform:rotate(-15deg) scale(.8)}100%{transform:rotate(35deg) scale(1.2)}}
+@keyframes rm2OmnisSpace{0%{transform:scale(.3) rotate(-12deg)}100%{transform:scale(1.8) rotate(8deg)}}
+@keyframes rm2OmnisBeam{0%{transform:translateX(-100%) scaleY(.3)}35%{transform:translateX(0) scaleY(1)}100%{transform:translateX(100%) scaleY(.4)}}
+#battle.rm2RushOmnis.rm2RushCompact #enemyIcon.rm2Image{width:165px!important;height:130px!important}
+#battle.rm2RushCompact #bossRushTechnique{top:140px;font-size:15px;padding:5px 10px}
+@media(max-width:700px){.rm2RushUltimate img{width:90px;height:100px}.rm2RushUltimateCopy strong{font-size:18px}.rm2RushUltimateCopy .rm2RushScore{font-size:11px}}
+@media(max-height:550px){#bossRushVictoryArt{height:135px}#bossRushVictoryLine{font-size:21px;margin:5px 0}#bossRushVictory .rm2RushCard{padding:12px}#bossRushVictory .rm2RushTitle{font-size:19px;margin:6px 0 12px}}
+@media(prefers-reduced-motion:reduce){#battle.rm2RushOmnis #bossRushSkillFx{display:none!important}}
